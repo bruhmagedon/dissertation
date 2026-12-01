@@ -2,10 +2,11 @@ import { useRef, useState } from "react";
 import { Pencil } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FileInput } from "@/components/ui/file-input";
 import { Input } from "@/components/ui/input";
 import { Select, SelectItem } from "@/components/ui/select";
-import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import { Hint } from "@/components/ui/tooltip";
 import { borisRecording } from "../employees/conditions.ts";
 import { createEmployeeRun } from "../employees/engine.ts";
 import { parseRecording } from "../employees/import.ts";
@@ -42,6 +43,7 @@ export function Employees({ opening, onInspect, onResearch }: {
   const pageHeading = useRef<HTMLHeadingElement>(null);
   const historyHeading = useRef<HTMLHeadingElement>(null);
   const tableViewport = useRef<HTMLDivElement>(null);
+  const editorTrigger = useRef<HTMLButtonElement>(null);
   const { runner, first, frames } = session;
   const recording = { ...session.recording, steps: frames.map(({ step }) => step) };
   const latest = frames.at(-1);
@@ -154,11 +156,16 @@ export function Employees({ opening, onInspect, onResearch }: {
             <tbody>{rows.map((row) => <tr key={row.id}>
               <td>{row.id}</td><th scope="row">{row.name}</th><td>{row.department}</td><td>{row.role}</td><td>{row.phone}</td>
               <td>
-                <Button size="sm" variant="ghost" className="max-[700px]:px-2" disabled={full}
-                  aria-label={"Редактировать " + row.name + " #" + row.id} onClick={() => setEditor(row)}>
-                  <Pencil className="hidden max-[360px]:block" aria-hidden="true" />
-                  <span className="max-[360px]:hidden">Изменить</span>
-                </Button>
+                <Hint text="Изменить">
+                  <Button size="icon-sm" variant="ghost" disabled={full}
+                    aria-label={"Редактировать " + row.name + " #" + row.id} aria-haspopup="dialog"
+                    onClick={(event) => {
+                      editorTrigger.current = event.currentTarget;
+                      setEditor(row);
+                    }}>
+                    <Pencil aria-hidden="true" />
+                  </Button>
+                </Hint>
               </td>
             </tr>)}</tbody>
           </table>
@@ -249,10 +256,18 @@ export function Employees({ opening, onInspect, onResearch }: {
       </div>}
       {feedback && <p role={feedback.error ? "alert" : "status"} className={feedback.error ? "lab-error" : "lab-footnote"}>{feedback.text}</p>}
     </section>
-    <Drawer open={editor !== null} onOpenChange={(open) => { if (!open) setEditor(null); }}>
-      <DrawerContent className="employee-editor">
-        <DrawerHeader><DrawerTitle>{editor?.name} · #{editor?.id}</DrawerTitle>
-          <DrawerDescription data-explanation>Телефон и отдел сохраняются отдельными действиями.</DrawerDescription></DrawerHeader>
+    <Dialog open={editor !== null} onOpenChange={(open) => { if (!open) setEditor(null); }}>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto" onCloseAutoFocus={(event) => {
+        event.preventDefault();
+        const trigger = editorTrigger.current;
+        const target = trigger?.isConnected && !trigger.disabled ? trigger : tableViewport.current;
+        target?.focus({ preventScroll: true });
+        editorTrigger.current = null;
+      }}>
+        <DialogHeader>
+          <DialogTitle>{editor?.name} · #{editor?.id}</DialogTitle>
+          <DialogDescription data-explanation>Телефон и отдел сохраняются отдельными действиями.</DialogDescription>
+        </DialogHeader>
         {editor && <div className="employee-edit-fields">
           <form className="lab-controls" onSubmit={(event) => {
             event.preventDefault();
@@ -271,10 +286,10 @@ export function Employees({ opening, onInspect, onResearch }: {
             </Select></label>
             <Button type="submit">Сохранить отдел</Button>
           </form>
-          <Button variant="outline" onClick={() => setEditor(null)}>Закрыть</Button>
+          <DialogClose asChild><Button type="button" variant="outline">Закрыть</Button></DialogClose>
         </div>}
-      </DrawerContent>
-    </Drawer>
+      </DialogContent>
+    </Dialog>
   </main>;
 }
 

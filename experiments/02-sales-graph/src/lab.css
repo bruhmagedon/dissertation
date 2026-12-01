@@ -81,7 +81,6 @@
   .employee-workspace > :only-child { grid-column: 1 / -1; }
   .table-filters, .employee-edit-fields form { margin: 0; }
   .lab-controls label { margin: 0; }
-  .employee-editor { overflow-y: auto; }
   .table-filters > label:first-child { flex: 1; min-width: 150px; }
   .table-filters > label:first-child input { max-width: none; }
   .lab-table-scroll { position: relative; overflow: auto; }
@@ -121,12 +120,11 @@
   .employee-journal-entry { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
   .employee-journal-entry strong { font-weight: 650; }
   .employee-journal-entry p { color: var(--muted-foreground); }
-  .employee-edit-fields { width: min(560px, 100%); padding: 0 20px 22px; display: grid; gap: 12px; margin: 0 auto; }
+  .employee-edit-fields { display: grid; gap: 16px; }
   .employee-edit-fields > button { justify-self: start; }
   .employee-edit-fields form { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .employee-edit-fields form label { width: 100%; }
   .employee-edit-fields form input { max-width: none; }
-  .employee-editor [data-slot="drawer-header"] { width: min(560px, 100%); margin: 0 auto; }
   .employee-recording-prompt { border-top: 1px solid var(--border); padding-top: 12px; overflow-wrap: anywhere; }
   .employee-recording-prompt .lab-controls { margin-top: 10px; }
   #employees-title:focus-visible, #employee-history:focus-visible, #current-action:focus-visible,
