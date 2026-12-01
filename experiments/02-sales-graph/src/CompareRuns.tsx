@@ -65,7 +65,7 @@ export function CompareRuns({ open, onOpenChange, runs, onSelect, sizeDraft, onS
           <header className="comparison-header">
             <div>
               <Dialog.Title>Сравнить прогоны</Dialog.Title>
-              <Dialog.Description>Повторите операции текущего прогона на одинаковых наборах в двух режимах.</Dialog.Description>
+              <Dialog.Description data-explanation>Повторите операции текущего прогона на одинаковых наборах в двух режимах.</Dialog.Description>
             </div>
             <Dialog.Close asChild><Button size="icon-sm" variant="ghost" aria-label="Закрыть сравнение"><X aria-hidden="true" /></Button></Dialog.Close>
           </header>
@@ -81,7 +81,7 @@ export function CompareRuns({ open, onOpenChange, runs, onSelect, sizeDraft, onS
                   <span><Button type="button" size="sm" variant="outline" disabled={!exportOperations.length} onClick={downloadComparison}><Download aria-hidden="true" />Экспорт всех размеров</Button></span>
                 </Hint>
               </div>
-              <p id="comparison-size-help" className="comparison-settings-help">{!validCount ? "Введите целое число от 2 до 100 000." : "Размер применяется только при запуске. Изменение поля не меняет показанные результаты."}</p>
+              <p data-explanation={validCount ? "" : undefined} id="comparison-size-help" className="comparison-settings-help">{!validCount ? "Введите целое число от 2 до 100 000." : "Размер применяется только при запуске. Изменение поля не меняет показанные результаты."}</p>
             </fieldset>
             <p className="comparison-settings-help">{operations.length ? `Будут повторены: ${operations.map((event) => event.type === "write" ? `записать ${event.value}` : "прочитать").join(" → ")}` : "Сначала выполните записи и чтения на полотне."}</p>
           </form>
@@ -119,7 +119,7 @@ export function CompareRuns({ open, onOpenChange, runs, onSelect, sizeDraft, onS
               );
             })}
           </div>
-          <p className="comparison-note">Выбор операции откроет её целиком в режиме «Порядок чтения» вместе с сохранённым журналом выбранного прогона.</p>
+          <p data-explanation className="comparison-note">Выбор операции откроет её целиком в режиме «Порядок чтения» вместе с сохранённым журналом выбранного прогона.</p>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -16,7 +16,7 @@ export function Hypotheses({ mode, onChange }: { mode: SelectionMode; onChange: 
             <DrawerTitle>Гипотезы</DrawerTitle>
             <DrawerClose asChild><Button size="icon-sm" variant="ghost" aria-label="Закрыть гипотезы"><X aria-hidden="true" /></Button></DrawerClose>
           </div>
-          <DrawerDescription>Выберите поведение выборки. Смена режима начинает новый прогон и обнуляет счётчики.</DrawerDescription>
+          <DrawerDescription data-explanation>Выберите поведение выборки. Смена режима начинает новый прогон и обнуляет счётчики.</DrawerDescription>
         </DrawerHeader>
         <fieldset className="hypothesis-options">
           <legend className="sr-only">Режим выборки</legend>
@@ -25,7 +25,7 @@ export function Hypotheses({ mode, onChange }: { mode: SelectionMode; onChange: 
               <li key={option.id}>
                 <label className={`hypothesis-option ${mode === option.id ? "hypothesis-selected" : ""}`}>
                   <input type="radio" name="selection-mode" value={option.id} checked={mode === option.id} onChange={() => onChange(option.id)} />
-                  <span><strong>{option.label}</strong><span>{option.description}</span></span>
+                  <span><strong>{option.label}</strong><span data-explanation>{option.description}</span></span>
                 </label>
               </li>
             ))}

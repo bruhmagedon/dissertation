@@ -97,3 +97,23 @@ export function plainEvent(event: Event) {
     case "compare": return event.equal ? "Сравнили и вернули прежний результат" : "Сравнили и передали новый результат";
   }
 }
+
+export function graphValue(node: NodeId, value: unknown, frame: Frame) {
+  if (node === "departments" && frame.step.action.type === "department") return `Новый отдел · ${frame.step.action.department}`;
+  if (node === "activeDepartments" && value === null) return "Все отделы";
+  if (node === "pagination" && value && typeof value === "object" && "page" in value && "pages" in value) {
+    return Number(value.pages) ? `Страница ${Number(value.page) + 1} из ${value.pages}` : "Страниц нет";
+  }
+  if (node === "summary" && Array.isArray(value)) {
+    return value.map(([department, count]) => `${department} ${count}`).join(" · ") || "Сотрудников нет";
+  }
+  if (node === "rows" && Array.isArray(value)) {
+    const names = value.slice(0, 3).map(({ name }) => name).join(", ");
+    return names ? names + (value.length > 3 ? ` +${value.length - 3}` : "") : "Строк нет";
+  }
+  if (Array.isArray(value)) return `Сотрудников · ${value.length}`;
+  if (value && typeof value === "object") {
+    if ("length" in value) return `Сотрудников · ${value.length}`;
+    if ("entries" in value) return `Записей · ${value.entries}`;
+  }
+}

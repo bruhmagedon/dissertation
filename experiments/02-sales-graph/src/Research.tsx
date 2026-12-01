@@ -207,7 +207,7 @@ export function Research({ incoming, onInspect }: { incoming: { recording: Recor
 
   return <main className="lab-page">
     <header className="lab-page-head">
-      <div><h1>Исследование</h1><p>Две архитектуры отбора и проверки равенства на одной записи</p></div>
+      <div><h1>Исследование</h1><p data-explanation>Две архитектуры отбора и проверки равенства на одной записи</p></div>
       <FileInput aria-label="Импорт серии" accept=".json,application/json" disabled={!!busy}
         onChange={(event) => { const file = event.target.files?.[0]; if (file) void importFile(file, "series"); event.target.value = ""; }}>Импорт серии</FileInput>
     </header>
@@ -248,7 +248,7 @@ export function Research({ incoming, onInspect }: { incoming: { recording: Recor
         {cancelling ? "Отмена после текущего блока" : progress.phase}
       </div>}
       {error && <p role="alert" className="lab-error">{error}</p>}
-      {!busy && !selected && <p className="lab-footnote">Пилот выполняет 5 парных повторов на свежих графах в браузерном воркере.</p>}
+      {!busy && !selected && <p data-explanation className="lab-footnote">Пилот выполняет 5 парных повторов на свежих графах в браузерном воркере.</p>}
     </section>
 
     {selected && <>
@@ -282,7 +282,7 @@ export function Research({ incoming, onInspect }: { incoming: { recording: Recor
         <h2>Прогноз и проверка</h2>
         <Button disabled={!!busy} onClick={() => start("forecast")}>Получить прогноз</Button>
       </div>
-      {!forecast && <p>Сначала зафиксируйте выбор на калибровочной записи. Проверочная запись будет доступна после прогноза.</p>}
+      {!forecast && <p data-explanation>Сначала зафиксируйте выбор на калибровочной записи. Проверочная запись будет доступна после прогноза.</p>}
       {forecast && <>
         <p className="forecast-choice"><strong>{policyLabels[forecast.rules.model]}</strong> · {engineLabels[forecast.engine]} · граф {forecast.graph} · {graphLabels[forecast.graph]} · {forecast.recording.name} · {dataLabel(forecast.recording)} · порог {ms(forecast.threshold)} мс</p>
         <p>{estimate ? "Оценка экономии " + ms(estimate.score) + " мс на калибровочную запись." : "Оценки кандидатов не превысили практический порог."}
@@ -298,7 +298,7 @@ export function Research({ incoming, onInspect }: { incoming: { recording: Recor
           {" "}{explanation.omitted.length ? "Можно пропустить: " + explanation.omitted.map((node) => labels[node]).join(", ") + "." : "Пропущенных функций модель не ожидает."}
           {" "}Оценка проверки {ms(explanation.compareMs)} мс.</p>}
         {other && <p>{engineLabels[other.engine]} предложил «{policyLabels[other.rules.model]}». {other.rules.model === forecast.rules.model ? "Рекомендации совпали." : "Рекомендации различаются."}</p>}
-        <p className="lab-footnote">Оценка приближённая. Она использует только выполненные функции и изменения их аргументов, без затрат на обход зависимостей, кеши движка и аллокации обёрток.</p>
+        <p data-explanation className="lab-footnote">Оценка приближённая. Она использует только выполненные функции и изменения их аргументов, без затрат на обход зависимостей, кеши движка и аллокации обёрток.</p>
         <div className="lab-controls">
           <Button variant="outline" onClick={() => inspect(forecast.recording, forecast.engine, forecast.graph, explainedCandidate?.policy ?? forecast.rules.model, sampleAction)}>Разобрать прогноз на полотне</Button>
           <Button variant="outline" onClick={() => downloadJson("employee-forecast.json", forecast)}>Скачать прогноз</Button>
@@ -337,7 +337,7 @@ export function Research({ incoming, onInspect }: { incoming: { recording: Recor
               </> : outcomeLabel(item.saving)}</td>
             </tr>)}</tbody>
           </table></div>}
-          <p className="lab-footnote">Цена — медиана парных разниц «выбранная политика минус политика с минимальной наблюдавшейся медианой». Короткий пилот служит описательным ориентиром.</p>
+          <p data-explanation className="lab-footnote">Цена — медиана парных разниц «выбранная политика минус политика с минимальной наблюдавшейся медианой». Короткий пилот служит описательным ориентиром.</p>
           {observation && <p>Действие {observation.action + 1} · {describeAction(validation.recording.steps[observation.action].action)}.
             {" "}{observation.summary ? "Сводка запрошена." : "Сводка закрыта."}
             {" "}Пропущено функций: {observation.omitted.map((node) => labels[node]).join(", ") || "нет"}.

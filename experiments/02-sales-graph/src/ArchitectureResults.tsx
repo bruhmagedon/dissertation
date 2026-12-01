@@ -22,7 +22,7 @@ export function ArchitectureResults({ report, onInspect }: {
       <span className="lab-status">{report.status === "partial" ? "Частичная" : "Завершена"} · {report.environment.runtime === "node" ? "Node.js" : "Браузер"}</span>
     </div>
     <p className="lab-configuration">{seriesTitle(report)}</p>
-    <p>Варианты воспроизвели одни и те же действия. В таблице видно, где выполнилось меньше функций и сколько проверок равенства потребовалось.</p>
+    <p data-explanation>Варианты воспроизвели одни и те же действия. В таблице видно, где выполнилось меньше функций и сколько проверок равенства потребовалось.</p>
     <div className="lab-table-scroll"><table className="lab-table results-table">
       <thead><tr><th>Конфигурация</th><th>Эталон</th><th>Всего функций</th><th>Отбор</th><th>Сортировка</th><th>Сводка</th><th>Проверки равенства</th><th>Медиана, мс</th><th>Действия</th></tr></thead>
       <tbody>{architectureIds.map((id) => {
@@ -49,8 +49,8 @@ export function ArchitectureResults({ report, onInspect }: {
         </tr>;
       })}</tbody>
     </table></div>
-    <p className="lab-footnote">Замер охватывает всю запись. Вывод о скорости зависит от парной разницы и её разброса.</p>
-    <p className="lab-footnote">Все четыре конфигурации входят в один повтор. Положительная разница означает экономию. Порог {ms(report.parameters.threshold)} мс на запись из {report.recording.steps.length} действий.</p>
+    <p data-explanation className="lab-footnote">Замер охватывает всю запись. Вывод о скорости зависит от парной разницы и её разброса.</p>
+    <p data-explanation className="lab-footnote">Все четыре конфигурации входят в один повтор. Положительная разница означает экономию. Порог {ms(report.parameters.threshold)} мс на запись из {report.recording.steps.length} действий.</p>
     <details className="lab-details"><summary>Паспорт и сырые времена</summary>
       <p>{report.environment.details} · {report.environment.build} · {report.created}</p>
       <p>Повторов {report.parameters.repeats}, прогревов {report.parameters.warmup}, воспроизведений в повторе на конфигурацию {report.parameters.blocks}, seed порядка {report.parameters.seed}.</p>

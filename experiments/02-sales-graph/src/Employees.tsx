@@ -104,13 +104,13 @@ export function Employees({ opening, onInspect, onResearch }: {
     </header>
     <section className="lab-card guided-example">
       <h2>Готовый пример с Борисом</h2>
-      <p>Стенд откроет сводку и переведёт Бориса из продаж в поддержку. Сравните, останется ли он в таблице и как поменяется число сотрудников в отделах.</p>
+      <p data-explanation>Стенд откроет сводку и переведёт Бориса из продаж в поддержку. Сравните, останется ли он в таблице и как поменяется число сотрудников в отделах.</p>
       <div className="lab-controls">
         <Button disabled={status === "recording"} onClick={() => { load(borisRecording(false), "finished"); setGuidedExample(true); }}>Пример «Все отделы»</Button>
         <Button variant="outline" disabled={status === "recording"} onClick={() => { load(borisRecording(true), "finished"); setGuidedExample(true); }}>Контроль «Продажи»</Button>
       </div>
       {guidedExample && <div className="guided-example-next">
-        <p>Пример выполнен. Таблица и сводка ниже показывают итог перевода. Выберите действие, чтобы увидеть, как экран получил результат.</p>
+        <p data-explanation>Пример выполнен. Таблица и сводка ниже показывают итог перевода. Выберите действие, чтобы увидеть, как экран получил результат.</p>
         <div className="lab-controls">
           <Button variant="outline" onClick={() => inspect(1)}>Разобрать открытие сводки</Button>
           <Button variant="outline" onClick={() => inspect(2)}>Разобрать перевод Бориса</Button>
@@ -189,7 +189,7 @@ export function Employees({ opening, onInspect, onResearch }: {
           frame.step.action.id === 9 && frame.step.action.department === "Поддержка" &&
           <Button size="sm" variant="outline" onClick={() => act(() => onInspect(inspectArchitectures(
             { ...recording, steps: frames.map(({ step }) => step) }, "preact", ["A0", "A1", "B0"], "employees", index,
-          )))}>Сравнить A0, A1 и B0</Button>}
+          )))}>Сравнить варианты</Button>}
         <span>ID [{frame.result.rows.map(({ id }) => id).join(", ")}]
           {frame.result.summary && " · " + frame.result.summary.map(([department, count]) => department + " " + count).join(", ")}</span>
       </li>)}</ol> : <p className="lab-empty">В журнале ещё нет действий. Поиск записывается после подтверждения.</p>}
@@ -197,7 +197,7 @@ export function Employees({ opening, onInspect, onResearch }: {
     <Drawer open={editor !== null} onOpenChange={(open) => { if (!open) setEditor(null); }}>
       <DrawerContent className="employee-editor">
         <DrawerHeader><DrawerTitle>{editor?.name} · #{editor?.id}</DrawerTitle>
-          <DrawerDescription>Телефон и отдел сохраняются отдельными действиями.</DrawerDescription></DrawerHeader>
+          <DrawerDescription data-explanation>Телефон и отдел сохраняются отдельными действиями.</DrawerDescription></DrawerHeader>
         {editor && <div className="employee-edit-fields">
           <form className="lab-controls" onSubmit={(event) => {
             event.preventDefault();

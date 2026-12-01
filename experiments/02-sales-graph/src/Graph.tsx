@@ -43,11 +43,12 @@ type GraphNode = Node<
   { title: string; formula: string; value: Value | undefined; calls?: number; delta?: number; ready?: boolean },
   "experiment"
 >;
-type TreeNode = Node<
+export type ReadingCardNode = Node<
   {
-    node: NodeId;
+    node: string;
+    title: string;
     order: number;
-    value: Value | undefined;
+    value?: string;
     status: string;
     executions?: number;
     requestId?: number;
@@ -57,7 +58,7 @@ type TreeNode = Node<
   },
   "tree"
 >;
-type TreeEdge = Edge<{ ready: boolean; active: boolean; validation?: boolean; requestId?: number }, "tree-edge">;
+export type ReadingCardEdge = Edge<{ ready: boolean; active: boolean; validation?: boolean; requestId?: number; showLabels?: boolean }, "tree-edge">;
 
 function ExperimentNode({ id, data }: NodeProps<GraphNode>) {
   return (
@@ -81,7 +82,7 @@ function ExperimentNode({ id, data }: NodeProps<GraphNode>) {
   );
 }
 
-function RequestNode({ data }: NodeProps<TreeNode>) {
+function RequestNode({ data }: NodeProps<ReadingCardNode>) {
   return (
     <div
       className={`request-card ${data.active ? "request-card-active" : ""}`}
@@ -94,13 +95,11 @@ function RequestNode({ data }: NodeProps<TreeNode>) {
       <Handle type="source" position={Position.Left} />
       <div className="request-card-heading">
         <span className="request-order">{data.order}</span>
-        <strong>{data.kind === "write" ? "Запись порога" : nodeLabels[data.node]}</strong>
+        <strong>{data.title}</strong>
         {data.requestId !== undefined && <span className="request-id">#{data.requestId}</span>}
       </div>
       {data.activeEvent && <div className="request-card-event">{data.activeEvent}</div>}
-      <div className="request-card-result">
-        {data.value === undefined ? "Ожидает завершения" : formatValue(data.value)}
-      </div>
+      {data.value !== undefined && <div className="request-card-result">{data.value}</div>}
       <div className="request-card-status">
         <span>{data.status}</span>
         {data.executions !== undefined && <span>+{computationCount(data.executions)}</span>}
@@ -109,7 +108,40 @@ function RequestNode({ data }: NodeProps<TreeNode>) {
   );
 }
 
-function RequestEdge(props: EdgeProps<TreeEdge>) {
+export type EmployeeDataNode = Node<{
+  title: string;
+  value?: string;
+  status?: string;
+  horizontal?: boolean;
+  compact?: boolean;
+  quiet?: boolean;
+  calculated?: boolean;
+  selected?: boolean;
+  onSelect?: () => void;
+}, "employee-data">;
+
+function EmployeeDataCard({ data }: NodeProps<EmployeeDataNode>) {
+  const content = <>
+    <div className="request-card-heading"><strong>{data.title}</strong></div>
+    {data.value && <div className="request-card-result">{data.value}</div>}
+    {data.status && <div className="request-card-status">{data.status}</div>}
+  </>;
+  const className = "request-card employee-data-card" +
+    (data.compact ? " employee-data-card-compact" : "") +
+    (data.quiet ? " employee-data-card-quiet" : "") +
+    (data.calculated || data.selected ? " request-card-active" : "");
+  return <>
+    <Handle type="target" position={data.horizontal ? Position.Left : Position.Top} />
+    {data.onSelect
+      ? <button type="button" className={className + " nodrag nopan"} aria-pressed={data.selected} onClick={data.onSelect}>
+          {content}
+        </button>
+      : <div className={className}>{content}</div>}
+    <Handle type="source" position={data.horizontal ? Position.Right : Position.Bottom} />
+  </>;
+}
+
+function RequestEdge(props: EdgeProps<ReadingCardEdge>) {
   // The left gutter keeps an edge to a later sibling away from intervening cards.
   const validation = props.data?.validation;
   const gutter = Math.min(props.sourceX, props.targetX) - (validation ? 50 : 24);
@@ -129,13 +161,13 @@ function RequestEdge(props: EdgeProps<TreeEdge>) {
         strokeDasharray: validation ? "2 6" : props.data?.ready ? "6 4" : undefined,
       }}
     />
-    {validation && <EdgeLabelRenderer><span className="ready-edge-label validation-edge-label" style={{ transform: `translate(-100%, -50%) translate(${gutter - 5}px, ${props.targetY}px)` }}>Проверка зависимости · запрос #{props.data?.requestId}</span></EdgeLabelRenderer>}
-    {props.data?.ready && <EdgeLabelRenderer><span className="ready-edge-label" style={{ transform: `translate(-100%, -50%) translate(${gutter - 5}px, ${(props.sourceY + props.targetY) / 2}px)` }}>Готовый результат</span></EdgeLabelRenderer>}
+    {props.data?.showLabels !== false && validation && <EdgeLabelRenderer><span className="ready-edge-label validation-edge-label" style={{ transform: `translate(-100%, -50%) translate(${gutter - 5}px, ${props.targetY}px)` }}>Проверка зависимости · запрос #{props.data?.requestId}</span></EdgeLabelRenderer>}
+    {props.data?.showLabels !== false && props.data?.ready && <EdgeLabelRenderer><span className="ready-edge-label" style={{ transform: `translate(-100%, -50%) translate(${gutter - 5}px, ${(props.sourceY + props.targetY) / 2}px)` }}>Готовый результат</span></EdgeLabelRenderer>}
     </>
   );
 }
 
-const nodeTypes = { experiment: ExperimentNode, tree: RequestNode };
+const nodeTypes = { experiment: ExperimentNode, tree: RequestNode, "employee-data": EmployeeDataCard };
 const edgeTypes = { "tree-edge": RequestEdge };
 const dependencyPositions: Record<NodeId, { x: number; y: number }> = {
   threshold: { x: 0, y: 140 },
@@ -215,11 +247,35 @@ function FitOnResize({ padding }: { padding: number }) {
   return null;
 }
 
+function FollowReadingCard({ id }: { id: string }) {
+  const flow = useReactFlow();
+  const width = useStore((state) => state.width);
+  const height = useStore((state) => state.height);
+  const x = useStore((state) => state.nodeLookup.get(id)?.position.x);
+  const y = useStore((state) => state.nodeLookup.get(id)?.position.y);
+  const cardWidth = useStore((state) => state.nodeLookup.get(id)?.measured.width);
+  const treeWidth = useStore((state) => Math.max(0, ...state.nodes.map((node) => node.position.x)));
+  const shortTreeHeight = useStore((state) => state.nodes.length <= 5 ? state.nodes.at(-1)?.position.y : undefined);
+  const previousLayout = useRef({ width: 0, treeWidth: 0 });
+  useEffect(() => {
+    if (!width || !height || x === undefined || y === undefined || !cardWidth) return;
+    const visibleWidth = x === 0 ? treeWidth + cardWidth : cardWidth;
+    const fitShortTree = shortTreeHeight !== undefined && y === 0 ? (height - 40) / (shortTreeHeight + 110) : Infinity;
+    const resized = previousLayout.current.width !== width || previousLayout.current.treeWidth !== treeWidth;
+    previousLayout.current = { width, treeWidth };
+    const zoom = Math.min(resized ? 1 : flow.getZoom(), (width - 36) / visibleWidth, fitShortTree);
+    const offsetX = Math.max(18, (width - visibleWidth * zoom) / 2);
+    void flow.setViewport({ x: offsetX - x * zoom, y: (y === 0 ? 22 : height * .3) - y * zoom, zoom });
+  }, [flow, width, height, x, y, cardWidth, treeWidth, shortTreeHeight]);
+  return null;
+}
+
 export function FlowCanvas({
   nodes,
   edges,
   reading = false,
   controls,
+  followCard,
   viewport,
   theme,
 }: {
@@ -229,6 +285,7 @@ export function FlowCanvas({
   edges: Edge[];
   reading?: boolean;
   controls?: React.ReactNode;
+  followCard?: string;
 }) {
   return (
     <div
@@ -243,7 +300,7 @@ export function FlowCanvas({
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         defaultViewport={viewport.current ?? undefined}
-        fitView={viewport.current === null}
+        fitView={!followCard && viewport.current === null}
         fitViewOptions={{ padding: reading ? 0.12 : 0.18 }}
         onMove={(_, nextViewport) => { viewport.current = nextViewport; }}
         nodesDraggable={false}
@@ -257,7 +314,7 @@ export function FlowCanvas({
           "controls.fitView.ariaLabel": "Вместить граф",
         }}
       >
-        <FitOnResize padding={reading ? 0.12 : 0.18} />
+        {followCard ? <FollowReadingCard id={followCard} /> : <FitOnResize padding={reading ? 0.12 : 0.18} />}
         <Background variant={BackgroundVariant.Dots} color="color-mix(in oklch, var(--muted-foreground) 45%, var(--muted))" gap={22} size={1.5} />
         <Controls showInteractive={false}>
           <CenterGraphButton />
@@ -286,7 +343,7 @@ function ReadingView({ snapshot, trace, viewport, theme, activeStep, onStepChang
   const rootCompleted = root !== undefined && root.end < frame.end;
   const current = step === null ? null : steps[step];
   const depth = new Map<string, number>();
-  const nodes: TreeNode[] = trace.timeline.map((item, index) => {
+  const nodes: ReadingCardNode[] = trace.timeline.map((item, index) => {
     const level = item.parentCardId === null ? 0 : (depth.get(item.parentCardId) ?? -1) + 1;
     depth.set(item.id, level);
     const complete = item.end < frame.end;
@@ -308,10 +365,11 @@ function ReadingView({ snapshot, trace, viewport, theme, activeStep, onStepChang
       hidden: step !== null && item.start >= frame.end,
       data: {
         node: item.node,
+        title: nodeLabels[item.node],
         order: index + 1,
         requestId: item.request?.id,
         kind: item.kind,
-        value: complete ? item.value : undefined,
+        value: complete && item.value !== undefined ? formatValue(item.value) : "Ожидает завершения",
         status,
         executions: complete && item.node !== "threshold" ? item.executions : undefined,
         active: current?.cardId === item.id,
@@ -332,15 +390,16 @@ function ReadingView({ snapshot, trace, viewport, theme, activeStep, onStepChang
       position: { x: 0, y: 0 },
       data: {
         node: "threshold",
+        title: "Запись порога",
         order: 1,
         kind: "write",
-        value: trace.after.threshold,
+        value: formatValue(trace.after.threshold),
         status: `${computations} вычислений`,
         active: false,
       },
     });
   }
-  const edges: TreeEdge[] = trace.timeline.flatMap((item, index) =>
+  const edges: ReadingCardEdge[] = trace.timeline.flatMap((item, index) =>
     item.parentCardId === null
       ? []
       : [

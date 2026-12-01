@@ -26,7 +26,7 @@ export function SeriesResults({ report, onInspect }: { report: Series; onInspect
       <span className="lab-status">{report.status === "partial" ? "Частичная" : "Завершена"} · {report.environment.runtime === "node" ? "Node.js" : "Браузер"}</span>
     </div>
     <p className="lab-configuration">{seriesTitle(report)}</p>
-    <p>Здесь проверили, окупается ли сравнение нового и прежнего результата. Каждый вариант воспроизвёл те же действия, а время относится ко всей записи.</p>
+    <p data-explanation>Здесь проверили, окупается ли сравнение нового и прежнего результата. Каждый вариант воспроизвёл те же действия, а время относится ко всей записи.</p>
     {stats && <p>Состав изменился в {stats.membershipChanges}/{steps} действий · перестановка того же состава в {stats.orderChanges}/{steps}.</p>}
     <div className="lab-table-scroll">
       <table className="lab-table results-table">
@@ -50,7 +50,7 @@ export function SeriesResults({ report, onInspect }: { report: Series; onInspect
         })}</tbody>
       </table>
     </div>
-    <p className="lab-footnote">Выполнения и проверки получены в диагностическом воспроизведении. Времена получены в отдельной серии на той же записи. Единица — мс на {steps} действий. Положительная разница означает экономию. Практический порог {ms(report.parameters.threshold)} мс.</p>
+    <p data-explanation className="lab-footnote">Выполнения и проверки получены в диагностическом воспроизведении. Времена получены в отдельной серии на той же записи. Единица — мс на {steps} действий. Положительная разница означает экономию. Практический порог {ms(report.parameters.threshold)} мс.</p>
     <details className="lab-details">
       <summary>Паспорт и сырые времена</summary>
       <p>{report.environment.details} · {report.environment.build} · {report.created}</p>
@@ -86,7 +86,7 @@ export function EffectChart({ reports, selected }: { reports: Series[]; selected
   const position = (value: number) => 50 + 48 * value / extent;
   return <section className="lab-card effect-chart" aria-label="График парных разниц">
     <h2>Разница с базовой политикой</h2>
-    <p>Медиана и квартильный диапазон парных разниц, мс на запись</p>
+    <p data-explanation>Медиана и квартильный диапазон парных разниц, мс на запись</p>
     <div className="effect-scale"><div><span>−{ms(extent)}</span><span>0</span><span>+{ms(extent)}</span></div></div>
     {rows.map(({ report, policy, median, q1, q3 }) => <div className="effect-row" key={report.created + policy + report.recording.name}>
       <span>{report.recording.name} · {dataLabel(report.recording)} · {policyLabels[policy]}</span>

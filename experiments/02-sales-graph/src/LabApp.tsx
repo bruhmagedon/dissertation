@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Eye, EyeOff, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeTogglerButton, ThemeTogglerButtonIcon } from "@/components/animate-ui/buttons/theme-toggler";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Hint, TooltipProvider } from "@/components/ui/tooltip";
 import { SalesLab } from "./App.tsx";
 import { EmployeeGraph } from "./EmployeeGraph.tsx";
 import { Employees } from "./Employees.tsx";
@@ -38,6 +38,7 @@ function restoredInspection(key: string): Inspection | undefined {
 export function LabApp({ employeeScreen }: { employeeScreen: ReturnType<typeof initialEmployeeScreen> }) {
   const [location, setLocation] = useState(route);
   const [theme, setTheme] = useState(themeFromStorage);
+  const [showExplanations, setShowExplanations] = useState(true);
   const [inspection, setInspection] = useState(() =>
     location.page === "employeeGraph" ? restoredInspection(location.key) : undefined);
   const inspections = useRef(new Map<string, Inspection>());
@@ -65,6 +66,10 @@ export function LabApp({ employeeScreen }: { employeeScreen: ReturnType<typeof i
     try { localStorage.setItem("reactivity-theme", theme); } catch { /* Хранилище необязательно. */ }
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-hide-explanations", !showExplanations);
+  }, [showExplanations]);
+
   function openInspection(item: Inspection) {
     const key = crypto.randomUUID?.() ?? Date.now().toString(36);
     inspections.current.set(key, item);
@@ -86,18 +91,25 @@ export function LabApp({ employeeScreen }: { employeeScreen: ReturnType<typeof i
         <a aria-current={page === "employees" ? "page" : undefined} href="#/employees">Сотрудники</a>
         <a aria-current={page === "research" ? "page" : undefined} href="#/research">Исследование</a>
       </nav>
-      <ThemeTogglerButton
-        className="ml-auto"
-        theme={theme}
-        resolvedTheme={theme}
-        setTheme={(next) => { if (next !== "system") setTheme(next); }}
-        modes={["light", "dark"]}
-        variant="ghost"
-        size="sm"
-        aria-label={theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему"}
-      >
-        <ThemeTogglerButtonIcon light={<Sun />} dark={<Moon />} />
-      </ThemeTogglerButton>
+      <div className="lab-appearance">
+        <Hint text={showExplanations ? "Скрыть пояснения" : "Показать пояснения"}>
+          <Button variant="ghost" size="icon-sm" aria-label="Пояснения" aria-pressed={showExplanations}
+            onClick={() => setShowExplanations((visible) => !visible)}>
+            {showExplanations ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
+          </Button>
+        </Hint>
+        <ThemeTogglerButton
+          theme={theme}
+          resolvedTheme={theme}
+          setTheme={(next) => { if (next !== "system") setTheme(next); }}
+          modes={["light", "dark"]}
+          variant="ghost"
+          size="sm"
+          aria-label={theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему"}
+        >
+          <ThemeTogglerButtonIcon light={<Sun />} dark={<Moon />} />
+        </ThemeTogglerButton>
+      </div>
     </header>
     <div className="sales-route" hidden={page !== "sales"}><SalesLab theme={theme} /></div>
     <div hidden={page !== "employees"}><Employees opening={employeeScreen} onInspect={openInspection}

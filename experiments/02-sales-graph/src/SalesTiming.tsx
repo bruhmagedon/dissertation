@@ -71,7 +71,7 @@ export function SalesTiming() {
   return (
     <section className="sales-timing" aria-labelledby="sales-timing-title">
       <h2 id="sales-timing-title">Время операции</h2>
-      <p>Стенд читает среднее при исходном пороге, затем замеряет запись нового порога и чтение среднего.</p>
+      <p data-explanation>Стенд читает среднее при исходном пороге, затем замеряет запись нового порога и чтение среднего.</p>
       <form className="lab-controls sales-timing-actions" onSubmit={(event) => {
         event.preventDefault();
         startTiming();
@@ -98,7 +98,7 @@ export function SalesTiming() {
       {state.type === "result" && (
         <>
           <p role="status">Замер завершён. Пороги {state.report.parameters.from} → {state.report.parameters.to}. {state.report.parameters.pairs} пар на размер.</p>
-          <p id="sales-timing-method">Медианы в миллисекундах на один переход. Время пачки делится на число переходов. Разница рассчитана внутри каждой пары. Плюс означает экономию при переиспользовании.</p>
+          <p data-explanation id="sales-timing-method">Медианы в миллисекундах на один переход. Время пачки делится на число переходов. Разница рассчитана внутри каждой пары. Плюс означает экономию при переиспользовании.</p>
           <div className="lab-table-scroll" role="region" aria-label="Таблица замера времени" tabIndex={0}>
             <table className="comparison-table sales-timing-table" aria-label="Результаты замера времени" aria-describedby="sales-timing-method">
               <thead><tr>

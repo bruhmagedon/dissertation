@@ -118,15 +118,43 @@ test("перевод Бориса на трёх сохранённых трас�
   await expect(page.getByRole("article", { name: "Строки таблицы" })).toContainText("Взяли готовое");
   await expect(page.getByRole("article", { name: "Данные о страницах" })).toContainText("Взяли готовое");
   await expect(page.getByRole("article", { name: "Сводка по отделам" })).toContainText("Посчитали по текущему списку сотрудников");
-  await expect(page.getByTestId("graph").getByText("Кто в каком отделе")).toBeVisible();
-  await page.getByRole("button", { name: "Порядок чтения" }).click();
-  await expect(page.getByTestId("graph").getByText("Прочитали, кто в каком отделе")).toBeVisible();
+  const actionGraph = page.getByRole("main").getByTestId("graph");
+  const cards = actionGraph.getByTestId("request-card");
+  await expect(page.getByRole("button", { name: "Порядок чтения" })).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(5);
+  await expect(cards.nth(0)).toContainText("Готовое значение");
+  await expect(cards.filter({ hasText: "Сводка по отделам" })).toContainText("Продажи 2 · Поддержка 1");
+  await expect(cards.filter({ hasText: "Сводка по отделам" })).toContainText("+1 вычисление");
+  await expect(cards.filter({ hasText: "Кто в каком отделе" })).toContainText("Прочитали");
+  await page.getByRole("button", { name: "Вперёд", exact: true }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("В процессе");
+  await page.getByRole("button", { name: "Вся операция", exact: true }).click();
+  await expect(cards).toHaveCount(5);
+  await page.getByRole("button", { name: "Все зависимости" }).click();
+  await expect(actionGraph.getByTestId("rf__edge-departments-summary").locator(".react-flow__edge-path"))
+    .toHaveCSS("stroke-width", "2.5px");
+  await expect(actionGraph.getByTestId("rf__edge-phones-rows").locator(".react-flow__edge-path"))
+    .toHaveCSS("stroke-width", "1px");
+  const rowsCard = actionGraph.getByRole("button", { name: /Строки таблицы/ });
+  await rowsCard.click();
+  await expect(rowsCard).toHaveAttribute("aria-pressed", "true");
+  await expect(actionGraph.getByTestId("rf__edge-phones-rows").locator(".react-flow__edge-path"))
+    .toHaveCSS("stroke-width", "2.5px");
+  await expect(actionGraph.getByTestId("rf__edge-departments-summary").locator(".react-flow__edge-path"))
+    .toHaveCSS("stroke-width", "1px");
+  await rowsCard.click();
+  await expect(rowsCard).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "Что понадобилось" }).click();
+  const focusCards = actionGraph.locator(".employee-data-card");
+  await expect(focusCards).toHaveCount(3);
+  await expect(focusCards.filter({ hasText: "Сводка по отделам" })).toContainText("Продажи 2 · Поддержка 1");
   await page.getByRole("button", { name: "К сотрудникам" }).click();
   await page.getByRole("button", { name: "Разобрать перевод Бориса" }).click();
   await expect(page.getByRole("article", { name: "Строки таблицы" })).toContainText("Борис: Продажи → Поддержка");
   await expect(page.getByRole("article", { name: "Сводка по отделам" })).toContainText("Продажи 2 → 1");
   await page.getByRole("button", { name: "Сравнить варианты этого действия" }).click();
-  await expect(page.getByRole("heading", { name: "Исполнения действия 3" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Как выполнили действие 3" })).toBeVisible();
   await page.getByText("Подробная таблица выполнений").click();
   const comparison = page.getByRole("table").filter({ has: page.getByRole("columnheader", { name: "Сравнение ID отбора" }) });
   await expect(comparison.getByRole("row", { name: /^A0/ })).toContainText("Выполнилась");
@@ -134,10 +162,11 @@ test("перевод Бориса на трёх сохранённых трас�
   await expect(comparison.getByRole("row", { name: /^B0/ })).toContainText("Пропущен");
   await expect(comparison.getByRole("row", { name: /^B0/ })).toContainText("Пересчитана");
   await page.getByRole("button", { name: /^A1 · / }).click();
-  await expect(page.getByText(/Проверка подтвердила, что список сотрудников прежний/)).toBeVisible();
+  await expect(actionGraph.getByTestId("request-card").filter({ hasText: "Вернули прежнее" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Что понадобилось" }).click();
   await expect(page.getByTestId("graph").getByText("Список в нужном порядке")).toBeVisible();
   await page.getByRole("button", { name: /^B0 · / }).click();
-  await expect(page.getByText(/граф B · Отбор по активному фильтру/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /^B0 · / })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Борис #9 · Поддержка")).toBeVisible();
   const saved = await page.getByTestId("employee-counts").innerText();
   await page.getByRole("button", { name: "Порядок чтения" }).click();
@@ -149,13 +178,13 @@ test("перевод Бориса на трёх сохранённых трас�
   await page.getByRole("button", { name: "К сотрудникам" }).click();
   await page.getByRole("button", { name: "Контроль «Продажи»" }).click();
   await expect(page.getByRole("row", { name: /Борис/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Сравнить A0, A1 и B0" }).click();
+  await page.getByRole("button", { name: "Сравнить варианты" }).click();
   await page.getByText("Подробная таблица выполнений").click();
   await expect(comparison.getByRole("row", { name: /^B0/ })).toContainText("Выполнилась");
   await page.getByRole("button", { name: /^B0 · / }).click();
   await expect(page.getByText(/ID страницы \[7\]/)).toBeVisible();
   await expect(page.getByRole("article", { name: "Строки таблицы" })).toContainText("Было: Анна, Борис. Стало: Анна.");
-  await expect(page.getByText("Фильтр по отделу активен. Отбор проверил, кто теперь подходит под фильтр.")).toBeVisible();
+  await expect(cards.filter({ hasText: "Кто подходит под условия" }).filter({ hasText: "+1 вычисление" })).toHaveCount(1);
   await page.getByRole("button", { name: "Замерить запись в исследовании" }).click();
   await expect(page.getByRole("combobox", { name: "Эксперимент", exact: true })).toHaveText("Архитектуры A и B");
   await page.getByRole("button", { name: "Запустить пилот" }).click();
@@ -196,4 +225,33 @@ test("два условия переводов и общий браузерны�
   await page.getByLabel("Импорт серии").setInputFiles(file!);
   await page.getByRole("button", { name: "На полотно · B0" }).click();
   await expect(page.getByRole("button", { name: /^B0 · / })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("пояснения скрываются во всех разделах и возвращаются без сброса примера", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 730 });
+  await page.goto("/#/employees");
+  const toggle = page.getByRole("button", { name: "Пояснения" });
+  const explanation = page.getByText(/Стенд откроет сводку и переведёт Бориса/);
+  await expect(explanation).toBeVisible();
+  await page.getByRole("button", { name: "Пример «Все отделы»" }).click();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(explanation).toBeHidden();
+  await expect(page.getByRole("button", { name: "Разобрать перевод Бориса" })).toBeVisible();
+  await expect(page.getByRole("row", { name: /Борис/ })).toContainText("Поддержка");
+
+  await page.getByRole("link", { name: "Лаборатория", exact: true }).click();
+  await page.getByRole("button", { name: "Сравнить прогоны" }).click();
+  const comparison = page.getByRole("dialog", { name: "Сравнить прогоны" });
+  await expect(comparison.getByText(/Стенд читает среднее при исходном пороге/)).toBeHidden();
+  await expect(comparison.getByRole("button", { name: "Замерить время" })).toBeVisible();
+  await comparison.getByRole("button", { name: "Закрыть сравнение" }).click();
+  await page.getByRole("link", { name: "Исследование", exact: true }).click();
+  await expect(page.getByText("Две архитектуры отбора и проверки равенства на одной записи")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Запустить пилот" })).toBeVisible();
+  await page.getByRole("link", { name: "Сотрудники", exact: true }).click();
+  await toggle.click();
+  await expect(explanation).toBeVisible();
+  await expect(page.getByRole("row", { name: /Борис/ })).toContainText("Поддержка");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

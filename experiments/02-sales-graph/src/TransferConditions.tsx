@@ -41,7 +41,7 @@ export function TransferConditions({ data, engine, graph, onInspect }: {
   }
   return <section className="lab-card">
     <h2>Одни переводы, разные условия</h2>
-    <p>Две записи сохраняют исходный набор, порядок переводов, ID и целевые отделы.</p>
+    <p data-explanation>Две записи сохраняют исходный набор, порядок переводов, ID и целевые отделы.</p>
     <div className="lab-controls">
       <label>Что меняется<Select aria-label="Что меняется" value={kind} onValueChange={(value) => setKind(value as Condition)}>
         <SelectItem value="summary">Доступность сводки</SelectItem><SelectItem value="filter">Фильтр по отделу</SelectItem>

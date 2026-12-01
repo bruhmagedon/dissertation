@@ -36,11 +36,22 @@ export function inspectArchitectures(
 }
 
 export const architectureNames: Record<ArchitectureId, string> = {
-  A0: "Общий отбор",
-  A1: "Общий отбор с проверкой списка",
-  B0: "Отбор учитывает только активный фильтр",
-  B1: "Активный фильтр с проверкой списка",
+  A0: "Пересобрать список",
+  A1: "Пересобрать и сверить",
+  B0: "Учитывать отдел только с фильтром",
+  B1: "Учитывать фильтр и сверять список",
 };
+
+const architectureExplanations: Record<ArchitectureId, string> = {
+  A0: "При смене отдела заново ищет, кто подходит для таблицы.",
+  A1: "Заново ищет подходящих сотрудников. Если люди и порядок те же, оставляет прежний список.",
+  B0: "При «Все отделы» использует готовый список, когда меняется отдел сотрудника.",
+  B1: "При «Все отделы» берёт готовый список. Если список пришлось собрать заново, сверяет его с прежним.",
+};
+
+export function explainArchitecture(title: string) {
+  return Object.hasOwn(architectureExplanations, title) ? architectureExplanations[title as ArchitectureId] : undefined;
+}
 
 export function inspectionTitle(title: string) {
   return Object.hasOwn(architectureNames, title)
