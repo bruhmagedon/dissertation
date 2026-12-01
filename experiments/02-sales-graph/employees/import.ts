@@ -1,4 +1,4 @@
-import { departments, generateEmployees, makeStep, sizes, sorts } from "./recording.ts";
+import { departments, generateEmployees, makeStep, recordingStepLimit, sizes, sorts } from "./recording.ts";
 import type { Action, Data, Department, Recording, Step, View } from "./recording.ts";
 
 export function object(value: unknown): value is Record<string, unknown> {
@@ -46,7 +46,9 @@ export function parseRecording(value: unknown): Recording {
     !integer(initial.page, 0, 10_000) || !integer(initial.pageSize, 1, 100) || typeof initial.summary !== "boolean") {
     throw new Error("Начальное состояние таблицы имеет неверный формат.");
   }
-  if (!Array.isArray(steps) || steps.length > 500) throw new Error("Запись должна содержать массив из максимум 500 действий.");
+  if (!Array.isArray(steps) || steps.length > recordingStepLimit) {
+    throw new Error(`Запись должна содержать массив из максимум ${recordingStepLimit} действий.`);
+  }
   const ids = new Set(generateEmployees(data as Data).map(({ id }) => id));
   let summary = initial.summary;
   for (const [index, step] of steps.entries()) {

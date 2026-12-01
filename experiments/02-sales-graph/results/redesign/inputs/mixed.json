@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "name": "Поиск и страницы · запись 1",
+  "profile": "mixed",
+  "data": {
+    "kind": "generated",
+    "size": 1000,
+    "seed": 42
+  },
+  "initial": {
+    "query": "",
+    "department": "",
+    "sort": "name",
+    "page": 0,
+    "pageSize": 20,
+    "summary": false
+  },
+  "steps": [
+    {
+      "action": {
+        "type": "search",
+        "query": ""
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 0
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": true
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 309,
+        "phone": "+7 901 0000001"
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "search",
+        "query": "Вера"
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 1
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": false
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 667,
+        "phone": "+7 901 0000002"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "search",
+        "query": ""
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 2
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": false
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 957,
+        "phone": "+7 901 0000003"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "search",
+        "query": "Иван"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 0
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": true
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 543,
+        "phone": "+7 901 0000004"
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "search",
+        "query": ""
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 1
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": false
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 539,
+        "phone": "+7 901 0000005"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "search",
+        "query": "Олег"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 2
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": false
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 363,
+        "phone": "+7 901 0000006"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "search",
+        "query": ""
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 0
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": true
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 45,
+        "phone": "+7 901 0000007"
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "search",
+        "query": "Денис"
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "page",
+        "page": 1
+      },
+      "outputs": [
+        "rows",
+        "pagination",
+        "summary"
+      ]
+    },
+    {
+      "action": {
+        "type": "summary",
+        "open": false
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "phone",
+        "id": 349,
+        "phone": "+7 901 0000008"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    }
+  ]
+}

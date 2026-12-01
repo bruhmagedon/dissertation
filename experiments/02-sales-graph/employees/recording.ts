@@ -55,6 +55,17 @@ export const defaultView: View = {
   query: "", department: "", sort: "name", page: 0, pageSize: 20, summary: false,
 };
 
+export const recordingStepLimit = 500;
+
+export function initialRecording(): Recording {
+  return {
+    schema: 1, name: "Моя запись", profile: "custom",
+    data: { kind: "generated", size: 100, seed: 42 },
+    initial: { ...defaultView },
+    steps: [],
+  };
+}
+
 export function random(seed: number): () => number {
   let value = seed >>> 0;
   return () => {

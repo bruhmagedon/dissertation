@@ -1,6 +1,7 @@
 import { diagnose } from "./diagnose.ts";
 import { candidates, engineVersions, policies } from "./engine.ts";
 import type { Candidate, DependencyGraph, Engine, Evaluation, GraphVariant, Node, NodeId, Policy } from "./engine.ts";
+import { difference } from "./oracle.ts";
 import type { Recording } from "./recording.ts";
 import { assessPair, summarizeTrial } from "./series.ts";
 import type { Series } from "./series.ts";
@@ -61,6 +62,15 @@ export const ruleLabels = {
   model: "Оценка затрат",
 };
 type Rule = keyof typeof ruleLabels;
+export const forecastRules = Object.keys(ruleLabels) as Rule[];
+export const validationRuleLabels = { ...ruleLabels, calibration: "Замер на калибровочной записи" };
+export const calibrationChoiceRule = "Выбрать минимальную медиану среди политик с различимой экономией относительно базы. При равной медиане — первая по порядку политик; без подтверждённой экономии — база.";
+
+export interface CalibrationChoice {
+  policy: Policy;
+  recommendationMs: number;
+}
+
 export interface Forecast {
   recording: Recording;
   engine: Engine;
@@ -73,7 +83,11 @@ export interface Forecast {
   calibrationMs: number;
   estimates: Estimate[];
   rules: Record<Rule, Policy>;
+  recommendationMs: Record<Rule, number>;
 }
+
+export type ForecastDecision = Pick<Forecast, "recording" | "engine" | "graph" | "version" | "threshold" | "rules"> &
+  Partial<Pick<Forecast, "recommendationMs">>;
 
 export function predict(recording: Recording, engine: Engine, threshold: number, graph: GraphVariant = "A"): Forecast {
   if (!recording.steps.length) throw new Error("Для прогноза нужна запись с действиями.");
@@ -81,10 +95,33 @@ export function predict(recording: Recording, engine: Engine, threshold: number,
   const diagnostic = diagnose(recording, engine, "baseline", { calibrate: true, graph });
   const profilingMs = performance.now() - start;
   if (!diagnostic.stats.valid) throw new Error(diagnostic.stats.error);
+
+  const frequencyStarted = performance.now();
+  const counts = candidates.map((policy) => {
+    let matches = 0;
+    let checks = 0;
+    for (const frame of diagnostic.frames) {
+      const comparison = frame.evaluations.find(({ node }) => node === policy)?.comparison;
+      if (comparison) {
+        checks++;
+        if (comparison.equal) matches++;
+      }
+    }
+    return { policy, matches, checks, fraction: checks ? matches / checks : 0 };
+  });
+  // При ничьей сохраняется порядок кандидатов.
+  const frequency = counts.reduce((best, next) => next.fraction > best.fraction ? next : best);
+  const frequencyMs = profilingMs + (performance.now() - frequencyStarted);
+
+  const descendantsStarted = performance.now();
+  const structure = candidates.map((policy) => ({ policy, count: descendants(diagnostic.graph, policy) }));
+  const largest = structure.reduce((best, next) => next.count > best.count ? next : best);
+  const descendantsMs = performance.now() - descendantsStarted;
+
   const calibrationStarted = performance.now();
   const repetitions = 24;
-  const estimates: Estimate[] = candidates.map((policy) => ({
-    policy, score: 0, matches: 0, checks: 0, descendants: descendants(diagnostic.graph, policy), actions: [],
+  const estimates: Estimate[] = counts.map(({ policy, matches, checks }, index) => ({
+    policy, score: 0, matches, checks, descendants: structure[index].count, actions: [],
   }));
   for (const [index, frame] of diagnostic.frames.entries()) {
     const functions = new Map(frame.evaluations.filter(({ compute }) => compute).map(({ node, compute }) => [node, compute!]));
@@ -98,48 +135,74 @@ export function predict(recording: Recording, engine: Engine, threshold: number,
         savedMs += prices.get(node)!;
       }
       const compareMs = comparison ? cost(comparison.measure, repetitions * 4) : 0;
-      estimate.matches += Number(comparison?.equal ?? false);
-      estimate.checks += Number(comparison !== undefined);
       estimate.score += savedMs - compareMs;
       estimate.actions.push({ action: index, equal: comparison?.equal ?? null, omitted, compareMs, savedMs });
     }
   }
+  const model = estimates.reduce((best, next) => next.score > best.score ? next : best);
   const calibrationMs = performance.now() - calibrationStarted;
-  // При равенстве сохраняется порядок объявления кандидатов. Нулевой результат оставляет baseline.
-  const ranked = (score: (estimate: Estimate) => number) =>
-    estimates.reduce((best, next) => score(next) > score(best) ? next : best);
-  const frequency = ranked((item) => item.checks ? item.matches / item.checks : 0);
-  const model = ranked((item) => item.score);
   return {
     recording, engine, graph, version: engineVersions[engine], created: new Date().toISOString(),
     threshold, repetitions, profilingMs, calibrationMs, estimates,
     rules: {
       baseline: "baseline",
       frequency: frequency.matches > 0 ? frequency.policy : "baseline",
-      descendants: ranked((item) => item.descendants).policy,
+      descendants: largest.policy,
       model: model.score > threshold ? model.policy : "baseline",
+    },
+    recommendationMs: {
+      baseline: 0, frequency: frequencyMs, descendants: descendantsMs,
+      model: frequencyMs + descendantsMs + calibrationMs,
     },
   };
 }
 
-export function validateForecast(forecast: Forecast, report: Series) {
+export function chooseCalibrationPolicy(report: Series): CalibrationChoice | undefined {
+  if (report.status !== "complete" || !policies.every((policy) => report.diagnostics[policy]?.valid)) return;
+  const started = performance.now();
+  let choice: Policy = "baseline";
+  let bestMedian = Infinity;
+  for (const policy of candidates) {
+    if (assessPair(report, "baseline", policy).outcome !== "faster") continue;
+    const { median } = summarizeTrial(report, policy);
+    if (median < bestMedian) {
+      choice = policy;
+      bestMedian = median;
+    }
+  }
+  return { policy: choice, recommendationMs: report.wallMs + (performance.now() - started) };
+}
+
+export function checkHoldout(recording: Recording, holdout: Recording) {
+  if (!holdout.steps.length || difference(recording.data, holdout.data, "data") ||
+    !difference(recording.steps, holdout.steps, "steps")) {
+    throw new Error("Для проверки нужна другая запись с действиями на том же наборе сотрудников.");
+  }
+}
+
+export function validateForecast(forecast: ForecastDecision, report: Series, calibration?: CalibrationChoice) {
+  checkHoldout(forecast.recording, report.recording);
   if ((forecast.graph ?? "A") !== report.graph) throw new Error("Граф проверочной серии отличается от графа прогноза.");
   if (forecast.engine !== report.engine || forecast.version !== report.version ||
-    forecast.threshold !== report.parameters.threshold ||
-    JSON.stringify(forecast.recording.data) !== JSON.stringify(report.recording.data) ||
-    JSON.stringify(forecast.recording.steps) === JSON.stringify(report.recording.steps)) {
+    forecast.threshold !== report.parameters.threshold) {
     throw new Error("Для проверки нужна другая запись на том же наборе, движке и пороге.");
   }
-  const ranked = policies.map((policy) => ({ policy, ...summarizeTrial(report, policy) }))
+  const ranked = policies.filter((policy) => report.diagnostics[policy]?.valid)
+    .map((policy) => ({ policy, ...summarizeTrial(report, policy) }))
     .filter(({ count }) => count > 0)
     .sort((a, b) => a.median - b.median);
-  const measured = ranked[0]?.policy;
+  const measured = report.status === "complete" ? ranked[0]?.policy : undefined;
   const againstMinimum = measured && policies.map((policy) => ({ policy, ...assessPair(report, policy, measured) }));
-  const rules = (Object.keys(ruleLabels) as Rule[]).map((rule) => {
-    const policy = forecast.rules[rule];
+  const decisions = forecastRules.map((rule) => ({
+    rule: rule as keyof typeof validationRuleLabels,
+    policy: forecast.rules[rule],
+    recommendationMs: forecast.recommendationMs?.[rule],
+  }));
+  if (calibration) decisions.push({ rule: "calibration", ...calibration });
+  const rules = decisions.map(({ rule, policy, recommendationMs }) => {
     const saving = assessPair(report, "baseline", policy);
     const cost = measured ? assessPair(report, policy, measured) : undefined;
-    return { rule, policy, saving, cost };
+    return { rule, policy, recommendationMs, executions: report.diagnostics[policy]?.executions, saving, cost };
   });
   return { measured, againstMinimum, rules };
 }

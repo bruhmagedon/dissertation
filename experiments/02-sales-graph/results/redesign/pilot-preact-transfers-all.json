@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "protocol": "employees-1",
+  "unit": "ms/recording",
+  "created": "2026-12-01T18:25:14.798Z",
+  "recording": {
+    "schema": 1,
+    "name": "Переводы · Все отделы · сводка открыта",
+    "profile": "custom",
+    "data": {
+      "kind": "generated",
+      "size": 1000,
+      "seed": 42
+    },
+    "initial": {
+      "query": "",
+      "department": "",
+      "sort": "name",
+      "page": 0,
+      "pageSize": 100,
+      "summary": true
+    },
+    "steps": [
+      {
+        "action": {
+          "type": "department",
+          "id": 45,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 377,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 442,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 536,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 655,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 170,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 234,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 370,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination",
+          "summary"
+        ]
+      }
+    ]
+  },
+  "engine": "preact",
+  "version": "1.14.5",
+  "environment": {
+    "runtime": "node",
+    "details": "v24.11.0 · 13.6.233.10-node.28 · linux · 6.6.114.1-microsoft-standard-WSL2 · x64 · AMD Ryzen 5 5600G with Radeon Graphics",
+    "build": "CLI TypeScript · 9f92d65a6e25"
+  },
+  "parameters": {
+    "repeats": 5,
+    "warmup": 3,
+    "blocks": 4,
+    "seed": 144,
+    "threshold": 0.05
+  },
+  "status": "complete",
+  "wallMs": 762.445405,
+  "diagnostics": {
+    "B1": {
+      "executions": 24,
+      "byNode": {
+        "activeDepartments": 8,
+        "rows": 8,
+        "summary": 8
+      },
+      "comparisons": 0,
+      "summaryReads": 8,
+      "membershipChanges": 0,
+      "orderChanges": 0,
+      "valid": true
+    },
+    "B0": {
+      "executions": 24,
+      "byNode": {
+        "activeDepartments": 8,
+        "rows": 8,
+        "summary": 8
+      },
+      "comparisons": 0,
+      "summaryReads": 8,
+      "membershipChanges": 0,
+      "orderChanges": 0,
+      "valid": true
+    },
+    "A1": {
+      "executions": 24,
+      "byNode": {
+        "filtered": 8,
+        "rows": 8,
+        "summary": 8
+      },
+      "comparisons": 8,
+      "summaryReads": 8,
+      "membershipChanges": 0,
+      "orderChanges": 0,
+      "valid": true
+    },
+    "A0": {
+      "executions": 48,
+      "byNode": {
+        "filtered": 8,
+        "sorted": 8,
+        "pagination": 8,
+        "pageIds": 8,
+        "rows": 8,
+        "summary": 8
+      },
+      "comparisons": 0,
+      "summaryReads": 8,
+      "membershipChanges": 0,
+      "orderChanges": 0,
+      "valid": true
+    }
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "order": 1,
+      "policy": "A1",
+      "timesMs": [
+        0.8416380000000458,
+        0.7738810000000171,
+        1.1543930000000273,
+        0.6892100000000028
+      ]
+    },
+    {
+      "pair": 1,
+      "order": 2,
+      "policy": "B0",
+      "timesMs": [
+        0.7405979999999772,
+        1.0789100000000076,
+        0.6377420000000029,
+        0.6100289999999973
+      ]
+    },
+    {
+      "pair": 1,
+      "order": 3,
+      "policy": "A0",
+      "timesMs": [
+        8.920218999999975,
+        8.835268000000042,
+        8.747542000000067,
+        9.289803000000006
+      ]
+    },
+    {
+      "pair": 1,
+      "order": 4,
+      "policy": "B1",
+      "timesMs": [
+        0.5847909999999956,
+        0.6122530000000097,
+        1.1472200000000612,
+        0.6726980000000822
+      ]
+    },
+    {
+      "pair": 2,
+      "order": 1,
+      "policy": "A0",
+      "timesMs": [
+        8.28904,
+        9.941520999999966,
+        8.53129899999999,
+        8.39879899999994
+      ]
+    },
+    {
+      "pair": 2,
+      "order": 2,
+      "policy": "B1",
+      "timesMs": [
+        1.0148379999999406,
+        0.6248780000000806,
+        0.6708250000000362,
+        0.5977460000000292
+      ]
+    },
+    {
+      "pair": 2,
+      "order": 3,
+      "policy": "B0",
+      "timesMs": [
+        0.5782590000000027,
+        0.5886990000000196,
+        0.5995789999999488,
+        1.3375059999999621
+      ]
+    },
+    {
+      "pair": 2,
+      "order": 4,
+      "policy": "A1",
+      "timesMs": [
+        0.7671780000000581,
+        0.6538320000000795,
+        1.0899810000000798,
+        0.6419499999999516
+      ]
+    },
+    {
+      "pair": 3,
+      "order": 1,
+      "policy": "A0",
+      "timesMs": [
+        8.50437999999997,
+        8.542772000000014,
+        8.167950000000019,
+        8.647181000000046
+      ]
+    },
+    {
+      "pair": 3,
+      "order": 2,
+      "policy": "A1",
+      "timesMs": [
+        1.502896000000078,
+        0.6654440000000932,
+        0.6389840000000504,
+        1.0240049999999883
+      ]
+    },
+    {
+      "pair": 3,
+      "order": 3,
+      "policy": "B1",
+      "timesMs": [
+        0.629195999999979,
+        0.603336000000013,
+        1.1353019999999105,
+        0.7234240000000227
+      ]
+    },
+    {
+      "pair": 3,
+      "order": 4,
+      "policy": "B0",
+      "timesMs": [
+        0.632863000000043,
+        0.6801720000000842,
+        1.052018999999973,
+        0.6142470000000912
+      ]
+    },
+    {
+      "pair": 4,
+      "order": 1,
+      "policy": "B0",
+      "timesMs": [
+        0.5943789999998899,
+        2.0077549999999746,
+        0.6027960000000121,
+        0.6910840000000462
+      ]
+    },
+    {
+      "pair": 4,
+      "order": 2,
+      "policy": "A0",
+      "timesMs": [
+        9.097605000000044,
+        9.832483000000025,
+        9.838244000000032,
+        9.4964030000001
+      ]
+    },
+    {
+      "pair": 4,
+      "order": 3,
+      "policy": "B1",
+      "timesMs": [
+        0.6434730000000854,
+        0.5948500000000649,
+        0.6250879999998915,
+        1.678859999999986
+      ]
+    },
+    {
+      "pair": 4,
+      "order": 4,
+      "policy": "A1",
+      "timesMs": [
+        1.8267809999999827,
+        1.8059820000000855,
+        0.6988679999999476,
+        0.7519689999999173
+      ]
+    },
+    {
+      "pair": 5,
+      "order": 1,
+      "policy": "A0",
+      "timesMs": [
+        8.27946899999995,
+        8.759945000000016,
+        9.148212000000058,
+        8.336459000000104
+      ]
+    },
+    {
+      "pair": 5,
+      "order": 2,
+      "policy": "A1",
+      "timesMs": [
+        0.6658750000000282,
+        0.6495650000000524,
+        0.631719999999973,
+        0.6356979999999339
+      ]
+    },
+    {
+      "pair": 5,
+      "order": 3,
+      "policy": "B1",
+      "timesMs": [
+        0.8054509999999482,
+        0.6173029999999926,
+        1.1029709999999113,
+        0.7622890000000098
+      ]
+    },
+    {
+      "pair": 5,
+      "order": 4,
+      "policy": "B0",
+      "timesMs": [
+        0.6059410000000298,
+        0.6268910000000005,
+        0.5975660000000289,
+        0.5731990000000451
+      ]
+    }
+  ],
+  "comparison": "architecture"
+}

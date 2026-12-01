@@ -49,7 +49,7 @@ function SelectItem(props: ComponentProps<typeof SelectPrimitive.Item>) {
       className="relative flex cursor-default items-center rounded-lg py-2 pr-8 pl-2.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50"
       {...props}
     >
-      <SelectPrimitive.ItemText>{props.children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText className="min-w-0 [overflow-wrap:anywhere]">{props.children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="absolute right-2.5 flex items-center">
         <Check className="size-4" />
       </SelectPrimitive.ItemIndicator>

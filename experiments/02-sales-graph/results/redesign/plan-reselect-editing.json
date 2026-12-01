@@ -1,0 +1,2816 @@
+{
+  "schema": 1,
+  "forecast": {
+    "recording": {
+      "schema": 1,
+      "name": "Редактирование карточек · запись 1",
+      "profile": "editing",
+      "data": {
+        "kind": "generated",
+        "size": 1000,
+        "seed": 42
+      },
+      "initial": {
+        "query": "",
+        "department": "",
+        "sort": "name",
+        "page": 0,
+        "pageSize": 20,
+        "summary": false
+      },
+      "steps": [
+        {
+          "action": {
+            "type": "phone",
+            "id": 309,
+            "phone": "+7 901 0000001"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 309,
+            "department": "Разработка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 0
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 107,
+            "phone": "+7 901 0000002"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 107,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 1
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 573,
+            "phone": "+7 901 0000003"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 573,
+            "department": "Операции"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 2
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 957,
+            "phone": "+7 901 0000004"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 957,
+            "department": "Разработка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 3
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 742,
+            "phone": "+7 901 0000005"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 742,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 4
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 405,
+            "phone": "+7 901 0000006"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 405,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 5
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 181,
+            "phone": "+7 901 0000007"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 181,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 6
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 383,
+            "phone": "+7 901 0000008"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 383,
+            "department": "Разработка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 7
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        }
+      ]
+    },
+    "engine": "reselect",
+    "graph": "A",
+    "version": "5.1.1",
+    "created": "2026-12-01T18:26:15.225Z",
+    "threshold": 0.05,
+    "repetitions": 24,
+    "profilingMs": 87.19769600000001,
+    "calibrationMs": 187.43870300000003,
+    "estimates": [
+      {
+        "policy": "filtered",
+        "score": 7.406004239583337,
+        "matches": 8,
+        "checks": 8,
+        "descendants": 5,
+        "actions": [
+          {
+            "action": 0,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 1,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.0009406354166667796,
+            "savedMs": 0.9487602083333329
+          },
+          {
+            "action": 2,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 3,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 4,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.0009366770833333741,
+            "savedMs": 0.9584193750000018
+          },
+          {
+            "action": 5,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 6,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 7,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.001704062499999992,
+            "savedMs": 0.9792644166666697
+          },
+          {
+            "action": 8,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 9,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 10,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.0011448854166668336,
+            "savedMs": 0.9186505416666672
+          },
+          {
+            "action": 11,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 12,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 13,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.0009308333333333252,
+            "savedMs": 0.9125000416666657
+          },
+          {
+            "action": 14,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 15,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 16,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.0011220312499998404,
+            "savedMs": 0.9173055416666642
+          },
+          {
+            "action": 17,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 18,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 19,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.000983218749999774,
+            "savedMs": 0.902592125000003
+          },
+          {
+            "action": 20,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 21,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 22,
+            "equal": true,
+            "omitted": [
+              "sorted",
+              "pagination",
+              "pageIds"
+            ],
+            "compareMs": 0.0009194583333330305,
+            "savedMs": 0.8771937916666653
+          },
+          {
+            "action": 23,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          }
+        ]
+      },
+      {
+        "policy": "pageIds",
+        "score": -0.0004369687500001736,
+        "matches": 8,
+        "checks": 15,
+        "descendants": 1,
+        "actions": [
+          {
+            "action": 0,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 1,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.00004936458333334078,
+            "savedMs": 0
+          },
+          {
+            "action": 2,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 3,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 4,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.000058437499999897113,
+            "savedMs": 0
+          },
+          {
+            "action": 5,
+            "equal": false,
+            "omitted": [],
+            "compareMs": 0.00002484375000004017,
+            "savedMs": 0
+          },
+          {
+            "action": 6,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 7,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.00004174999999998855,
+            "savedMs": 0
+          },
+          {
+            "action": 8,
+            "equal": false,
+            "omitted": [],
+            "compareMs": 0.00002452083333359667,
+            "savedMs": 0
+          },
+          {
+            "action": 9,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 10,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.00003308333333329472,
+            "savedMs": 0
+          },
+          {
+            "action": 11,
+            "equal": false,
+            "omitted": [],
+            "compareMs": 0.000015343749999748486,
+            "savedMs": 0
+          },
+          {
+            "action": 12,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 13,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.00003361458333313768,
+            "savedMs": 0
+          },
+          {
+            "action": 14,
+            "equal": false,
+            "omitted": [],
+            "compareMs": 0.00001753124999955465,
+            "savedMs": 0
+          },
+          {
+            "action": 15,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 16,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.000035791666666895594,
+            "savedMs": 0
+          },
+          {
+            "action": 17,
+            "equal": false,
+            "omitted": [],
+            "compareMs": 0.000020145833333392222,
+            "savedMs": 0
+          },
+          {
+            "action": 18,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 19,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.00002963541666704354,
+            "savedMs": 0
+          },
+          {
+            "action": 20,
+            "equal": false,
+            "omitted": [],
+            "compareMs": 0.000011479166666698385,
+            "savedMs": 0
+          },
+          {
+            "action": 21,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 22,
+            "equal": true,
+            "omitted": [],
+            "compareMs": 0.00002994791666684667,
+            "savedMs": 0
+          },
+          {
+            "action": 23,
+            "equal": false,
+            "omitted": [],
+            "compareMs": 0.000011479166666698385,
+            "savedMs": 0
+          }
+        ]
+      },
+      {
+        "policy": "summary",
+        "score": 0,
+        "matches": 0,
+        "checks": 0,
+        "descendants": 0,
+        "actions": [
+          {
+            "action": 0,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 1,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 2,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 3,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 4,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 5,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 6,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 7,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 8,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 9,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 10,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 11,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 12,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 13,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 14,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 15,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 16,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 17,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 18,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 19,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 20,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 21,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 22,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          },
+          {
+            "action": 23,
+            "equal": null,
+            "omitted": [],
+            "compareMs": 0,
+            "savedMs": 0
+          }
+        ]
+      }
+    ],
+    "rules": {
+      "baseline": "baseline",
+      "frequency": "filtered",
+      "descendants": "filtered",
+      "model": "filtered"
+    },
+    "recommendationMs": {
+      "baseline": 0,
+      "frequency": 87.46699800000002,
+      "descendants": 0.16758899999999244,
+      "model": 275.07329000000004
+    }
+  },
+  "holdout": {
+    "schema": 1,
+    "name": "Редактирование карточек · запись 2",
+    "profile": "editing",
+    "data": {
+      "kind": "generated",
+      "size": 1000,
+      "seed": 42
+    },
+    "initial": {
+      "query": "",
+      "department": "",
+      "sort": "name",
+      "page": 0,
+      "pageSize": 20,
+      "summary": false
+    },
+    "steps": [
+      {
+        "action": {
+          "type": "phone",
+          "id": 331,
+          "phone": "+7 901 0000101"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 331,
+          "department": "Разработка"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 0
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "phone",
+          "id": 855,
+          "phone": "+7 901 0000102"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 855,
+          "department": "Продажи"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 1
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "phone",
+          "id": 857,
+          "phone": "+7 901 0000103"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 857,
+          "department": "Продажи"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 2
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "phone",
+          "id": 205,
+          "phone": "+7 901 0000104"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 205,
+          "department": "Продажи"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 3
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "phone",
+          "id": 233,
+          "phone": "+7 901 0000105"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 233,
+          "department": "Операции"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 4
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "phone",
+          "id": 141,
+          "phone": "+7 901 0000106"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 141,
+          "department": "Поддержка"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 5
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "phone",
+          "id": 186,
+          "phone": "+7 901 0000107"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 186,
+          "department": "Продажи"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 6
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "phone",
+          "id": 858,
+          "phone": "+7 901 0000108"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "department",
+          "id": 858,
+          "department": "Операции"
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      },
+      {
+        "action": {
+          "type": "page",
+          "page": 7
+        },
+        "outputs": [
+          "rows",
+          "pagination"
+        ]
+      }
+    ]
+  },
+  "calibration": {
+    "schema": 1,
+    "protocol": "employees-1",
+    "unit": "ms/recording",
+    "created": "2026-12-01T18:26:15.226Z",
+    "recording": {
+      "schema": 1,
+      "name": "Редактирование карточек · запись 1",
+      "profile": "editing",
+      "data": {
+        "kind": "generated",
+        "size": 1000,
+        "seed": 42
+      },
+      "initial": {
+        "query": "",
+        "department": "",
+        "sort": "name",
+        "page": 0,
+        "pageSize": 20,
+        "summary": false
+      },
+      "steps": [
+        {
+          "action": {
+            "type": "phone",
+            "id": 309,
+            "phone": "+7 901 0000001"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 309,
+            "department": "Разработка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 0
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 107,
+            "phone": "+7 901 0000002"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 107,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 1
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 573,
+            "phone": "+7 901 0000003"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 573,
+            "department": "Операции"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 2
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 957,
+            "phone": "+7 901 0000004"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 957,
+            "department": "Разработка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 3
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 742,
+            "phone": "+7 901 0000005"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 742,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 4
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 405,
+            "phone": "+7 901 0000006"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 405,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 5
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 181,
+            "phone": "+7 901 0000007"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 181,
+            "department": "Поддержка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 6
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "phone",
+            "id": 383,
+            "phone": "+7 901 0000008"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "department",
+            "id": 383,
+            "department": "Разработка"
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        },
+        {
+          "action": {
+            "type": "page",
+            "page": 7
+          },
+          "outputs": [
+            "rows",
+            "pagination"
+          ]
+        }
+      ]
+    },
+    "engine": "reselect",
+    "version": "5.1.1",
+    "environment": {
+      "runtime": "node",
+      "details": "v24.11.0 · 13.6.233.10-node.28 · linux · 6.6.114.1-microsoft-standard-WSL2 · x64 · AMD Ryzen 5 5600G with Radeon Graphics",
+      "build": "CLI TypeScript · 9f92d65a6e25"
+    },
+    "parameters": {
+      "repeats": 25,
+      "warmup": 6,
+      "blocks": 6,
+      "seed": 144,
+      "threshold": 0.05
+    },
+    "status": "complete",
+    "wallMs": 7167.974331,
+    "diagnostics": {
+      "summary": {
+        "executions": 69,
+        "byNode": {
+          "rows": 23,
+          "filtered": 8,
+          "sorted": 8,
+          "pagination": 15,
+          "pageIds": 15
+        },
+        "comparisons": 0,
+        "summaryReads": 0,
+        "membershipChanges": 0,
+        "orderChanges": 0,
+        "valid": true
+      },
+      "pageIds": {
+        "executions": 69,
+        "byNode": {
+          "rows": 23,
+          "filtered": 8,
+          "sorted": 8,
+          "pagination": 15,
+          "pageIds": 15
+        },
+        "comparisons": 15,
+        "summaryReads": 0,
+        "membershipChanges": 0,
+        "orderChanges": 0,
+        "valid": true
+      },
+      "filtered": {
+        "executions": 45,
+        "byNode": {
+          "rows": 23,
+          "filtered": 8,
+          "pagination": 7,
+          "pageIds": 7
+        },
+        "comparisons": 8,
+        "summaryReads": 0,
+        "membershipChanges": 0,
+        "orderChanges": 0,
+        "valid": true
+      },
+      "baseline": {
+        "executions": 69,
+        "byNode": {
+          "rows": 23,
+          "filtered": 8,
+          "sorted": 8,
+          "pagination": 15,
+          "pageIds": 15
+        },
+        "comparisons": 0,
+        "summaryReads": 0,
+        "membershipChanges": 0,
+        "orderChanges": 0,
+        "valid": true
+      }
+    },
+    "trials": [
+      {
+        "pair": 1,
+        "order": 1,
+        "policy": "pageIds",
+        "timesMs": [
+          9.67069199999969,
+          12.972059000000172,
+          14.197233999999753,
+          12.006695000000036,
+          12.190919000000122,
+          13.103538999999728
+        ]
+      },
+      {
+        "pair": 1,
+        "order": 2,
+        "policy": "baseline",
+        "timesMs": [
+          12.317725000000337,
+          11.511723999999958,
+          11.608938999999737,
+          14.65286100000003,
+          9.190504000000146,
+          9.061236000000008
+        ]
+      },
+      {
+        "pair": 1,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          8.80244599999969,
+          9.028195000000323,
+          8.633422999999766,
+          9.05804199999966,
+          8.555315999999948,
+          8.968871000000036
+        ]
+      },
+      {
+        "pair": 1,
+        "order": 4,
+        "policy": "filtered",
+        "timesMs": [
+          0.7886889999999767,
+          1.0040180000000873,
+          0.7615169999999125,
+          0.7577900000001137,
+          0.7830079999998816,
+          0.8052099999999882
+        ]
+      },
+      {
+        "pair": 2,
+        "order": 1,
+        "policy": "baseline",
+        "timesMs": [
+          8.38264799999979,
+          10.976004000000103,
+          8.812094999999772,
+          8.97998299999972,
+          8.92526799999996,
+          8.189891999999872
+        ]
+      },
+      {
+        "pair": 2,
+        "order": 2,
+        "policy": "filtered",
+        "timesMs": [
+          0.7716460000001462,
+          0.7208000000000538,
+          0.7847310000001926,
+          0.7584910000000491,
+          0.7637909999998556,
+          1.0501860000003944
+        ]
+      },
+      {
+        "pair": 2,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          8.23978500000021,
+          8.580124000000069,
+          8.408887999999934,
+          9.18526200000042,
+          8.55928300000005,
+          8.433524999999918
+        ]
+      },
+      {
+        "pair": 2,
+        "order": 4,
+        "policy": "pageIds",
+        "timesMs": [
+          8.285663999999997,
+          8.963750999999775,
+          8.673401000000013,
+          8.569102999999814,
+          8.535037999999986,
+          8.311473000000206
+        ]
+      },
+      {
+        "pair": 3,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.7473899999999958,
+          0.7696529999998347,
+          0.7436829999996917,
+          0.7312689999998838,
+          0.8406169999998383,
+          1.0602939999998853
+        ]
+      },
+      {
+        "pair": 3,
+        "order": 2,
+        "policy": "baseline",
+        "timesMs": [
+          8.218214999999873,
+          10.100562999999966,
+          10.970916000000216,
+          8.553101000000424,
+          8.90393899999981,
+          8.93486699999994
+        ]
+      },
+      {
+        "pair": 3,
+        "order": 3,
+        "policy": "pageIds",
+        "timesMs": [
+          8.792317999999796,
+          8.254323000000113,
+          8.90679399999999,
+          8.70472000000018,
+          8.247382000000016,
+          8.194359000000077
+        ]
+      },
+      {
+        "pair": 3,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.445697999999993,
+          8.519388000000163,
+          8.259702999999718,
+          8.598457999999937,
+          8.62090100000023,
+          10.545146999999815
+        ]
+      },
+      {
+        "pair": 4,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.7914240000000063,
+          0.9245569999998224,
+          0.7489630000000034,
+          0.7535720000000765,
+          0.7390740000000733,
+          0.7573389999997744
+        ]
+      },
+      {
+        "pair": 4,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          8.859605000000101,
+          8.659403999999995,
+          8.332952000000205,
+          8.193628999999873,
+          8.374964000000091,
+          8.824415999999928
+        ]
+      },
+      {
+        "pair": 4,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          8.399981000000025,
+          8.188428999999815,
+          8.632752999999866,
+          10.511301000000003,
+          8.809990000000198,
+          8.375966000000062
+        ]
+      },
+      {
+        "pair": 4,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          9.795861999999943,
+          8.364013000000341,
+          8.44941499999959,
+          8.419708000000355,
+          8.721852000000126,
+          8.60655399999996
+        ]
+      },
+      {
+        "pair": 5,
+        "order": 1,
+        "policy": "pageIds",
+        "timesMs": [
+          8.269823000000088,
+          8.544173999999657,
+          8.685833999999886,
+          8.712675999999647,
+          9.125389000000268,
+          8.39070300000003
+        ]
+      },
+      {
+        "pair": 5,
+        "order": 2,
+        "policy": "baseline",
+        "timesMs": [
+          10.584322000000157,
+          8.297757000000274,
+          11.514897000000019,
+          8.681196,
+          8.294261000000006,
+          8.685533000000305
+        ]
+      },
+      {
+        "pair": 5,
+        "order": 3,
+        "policy": "filtered",
+        "timesMs": [
+          0.7727380000001176,
+          0.7144570000000385,
+          0.7657349999999497,
+          0.7614159999998265,
+          1.0087469999998575,
+          0.7768860000001041
+        ]
+      },
+      {
+        "pair": 5,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.619808999999805,
+          8.17607500000031,
+          8.39787699999988,
+          8.613145999999688,
+          10.31916799999999,
+          8.323774999999841
+        ]
+      },
+      {
+        "pair": 6,
+        "order": 1,
+        "policy": "summary",
+        "timesMs": [
+          8.629597000000103,
+          8.403797999999824,
+          8.37340099999983,
+          8.480163000000175,
+          8.162809999999808,
+          8.315661000000091
+        ]
+      },
+      {
+        "pair": 6,
+        "order": 2,
+        "policy": "filtered",
+        "timesMs": [
+          0.8226930000000721,
+          1.0737000000003718,
+          0.9755630000004203,
+          0.7318709999999555,
+          0.7630600000002232,
+          0.7813249999999243
+        ]
+      },
+      {
+        "pair": 6,
+        "order": 3,
+        "policy": "baseline",
+        "timesMs": [
+          8.914588999999978,
+          10.660941999999977,
+          8.39551100000017,
+          8.757449999999608,
+          8.246510000000399,
+          8.22845499999994
+        ]
+      },
+      {
+        "pair": 6,
+        "order": 4,
+        "policy": "pageIds",
+        "timesMs": [
+          8.427273000000241,
+          8.387908000000152,
+          8.966707999999926,
+          8.37858899999992,
+          8.468071000000236,
+          9.001303999999891
+        ]
+      },
+      {
+        "pair": 7,
+        "order": 1,
+        "policy": "pageIds",
+        "timesMs": [
+          8.926731999999902,
+          8.40445899999986,
+          8.16391300000032,
+          8.49553300000025,
+          8.264402000000246,
+          8.222283000000061
+        ]
+      },
+      {
+        "pair": 7,
+        "order": 2,
+        "policy": "baseline",
+        "timesMs": [
+          9.250406999999996,
+          9.486374000000069,
+          8.261818999999832,
+          8.533414999999877,
+          8.737632999999732,
+          8.332781999999952
+        ]
+      },
+      {
+        "pair": 7,
+        "order": 3,
+        "policy": "filtered",
+        "timesMs": [
+          0.7717160000001968,
+          0.7773569999999381,
+          0.7861739999998463,
+          0.7403169999997772,
+          0.7908119999997325,
+          0.8244169999998121
+        ]
+      },
+      {
+        "pair": 7,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.474783000000116,
+          8.517593000000033,
+          10.63200199999983,
+          8.207365000000209,
+          8.263852000000043,
+          8.309900000000198
+        ]
+      },
+      {
+        "pair": 8,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.7544129999996585,
+          0.8106210000000829,
+          0.7611359999996239,
+          0.7745920000002116,
+          0.7588620000001356,
+          0.7264900000000125
+        ]
+      },
+      {
+        "pair": 8,
+        "order": 2,
+        "policy": "baseline",
+        "timesMs": [
+          8.462319999999636,
+          8.285421000000042,
+          8.555096000000049,
+          8.325468999999885,
+          9.244574000000284,
+          8.214097999999922
+        ]
+      },
+      {
+        "pair": 8,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          8.441139999999905,
+          8.397836000000098,
+          8.87914099999989,
+          8.258432000000084,
+          8.381104999999934,
+          8.58377900000005
+        ]
+      },
+      {
+        "pair": 8,
+        "order": 4,
+        "policy": "pageIds",
+        "timesMs": [
+          8.264063000000078,
+          8.326140000000123,
+          8.311933999999837,
+          8.099639000000025,
+          8.207456000000093,
+          8.461186999999882
+        ]
+      },
+      {
+        "pair": 9,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.9867349999999533,
+          0.9989479999999276,
+          1.339324999999917,
+          4.146702000000005,
+          0.9406159999998636,
+          0.853802000000087
+        ]
+      },
+      {
+        "pair": 9,
+        "order": 2,
+        "policy": "summary",
+        "timesMs": [
+          14.757372000000032,
+          16.073601999999937,
+          14.19252299999971,
+          13.605977000000166,
+          9.808868999999959,
+          16.50396099999989
+        ]
+      },
+      {
+        "pair": 9,
+        "order": 3,
+        "policy": "pageIds",
+        "timesMs": [
+          12.299901999999747,
+          12.39673300000004,
+          10.51274599999988,
+          12.081405999999788,
+          11.699930000000222,
+          11.347838000000138
+        ]
+      },
+      {
+        "pair": 9,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          9.550167000000329,
+          10.507824000000255,
+          10.216057999999975,
+          11.541278000000602,
+          9.42167199999949,
+          13.768321999999898
+        ]
+      },
+      {
+        "pair": 10,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.7875370000001567,
+          0.9580749999995533,
+          1.5252819999996063,
+          1.1727789999995366,
+          0.8205290000005334,
+          0.8748930000001565
+        ]
+      },
+      {
+        "pair": 10,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          9.269242999999733,
+          10.666987999999947,
+          11.238743999999315,
+          8.799871000000167,
+          11.72497900000053,
+          8.964574000000539
+        ]
+      },
+      {
+        "pair": 10,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          8.452390000000378,
+          8.712113999999929,
+          8.590801000000283,
+          8.369803999999931,
+          8.866056999999273,
+          8.36042499999985
+        ]
+      },
+      {
+        "pair": 10,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          8.804223999999522,
+          8.936821000000236,
+          8.831761999999799,
+          8.874942000000374,
+          8.639296000000286,
+          9.247652000000016
+        ]
+      },
+      {
+        "pair": 11,
+        "order": 1,
+        "policy": "summary",
+        "timesMs": [
+          8.370362999999998,
+          11.651538999999502,
+          8.457360000000335,
+          8.62025899999935,
+          8.579040999999961,
+          8.42989899999975
+        ]
+      },
+      {
+        "pair": 11,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          8.847160000000258,
+          8.326409999999669,
+          9.18200699999943,
+          8.477088000000549,
+          8.37409099999968,
+          8.648554000000331
+        ]
+      },
+      {
+        "pair": 11,
+        "order": 3,
+        "policy": "filtered",
+        "timesMs": [
+          0.7647740000002159,
+          1.0379919999995764,
+          0.8203789999997753,
+          0.791203000000678,
+          0.7662259999997332,
+          5.563605999999709
+        ]
+      },
+      {
+        "pair": 11,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          8.793596999999863,
+          8.989661999999953,
+          8.787035999999716,
+          8.574832000000242,
+          8.825260000000526,
+          9.171567999999752
+        ]
+      },
+      {
+        "pair": 12,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.7432220000000598,
+          0.7892799999999625,
+          0.7760639999996783,
+          0.9872310000000653,
+          0.8467890000001717,
+          0.7961430000004839
+        ]
+      },
+      {
+        "pair": 12,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          8.85113999999976,
+          8.930860999999823,
+          8.41591199999948,
+          9.400391999999556,
+          8.58163599999989,
+          8.546800000000076
+        ]
+      },
+      {
+        "pair": 12,
+        "order": 3,
+        "policy": "baseline",
+        "timesMs": [
+          8.717225000000326,
+          8.48931100000027,
+          8.70423000000028,
+          8.299158999999236,
+          8.300192000000607,
+          8.6289569999999
+        ]
+      },
+      {
+        "pair": 12,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.65607799999998,
+          9.232922000000144,
+          8.347420999999486,
+          8.425349000000097,
+          8.598345999999765,
+          8.53261399999974
+        ]
+      },
+      {
+        "pair": 13,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          3.643644000000677,
+          0.7737110000007306,
+          0.7747620000000097,
+          0.7734199999995326,
+          0.836739999999736,
+          0.7524800000001051
+        ]
+      },
+      {
+        "pair": 13,
+        "order": 2,
+        "policy": "summary",
+        "timesMs": [
+          9.142579999999725,
+          10.431802000000062,
+          9.499495000000024,
+          8.870694000000185,
+          8.355166000000281,
+          8.930249000000003
+        ]
+      },
+      {
+        "pair": 13,
+        "order": 3,
+        "policy": "pageIds",
+        "timesMs": [
+          8.45961399999942,
+          8.909610000000612,
+          9.184000000000196,
+          11.844030999999632,
+          9.401026999999885,
+          8.423600999999508
+        ]
+      },
+      {
+        "pair": 13,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          8.386655999999675,
+          8.57185599999957,
+          14.23185199999989,
+          11.183168999999907,
+          8.696523999999954,
+          8.31226500000048
+        ]
+      },
+      {
+        "pair": 14,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.7358080000003611,
+          0.8095180000000255,
+          0.8223830000006274,
+          0.7279840000001059,
+          0.7664569999997184,
+          0.7641319999993357
+        ]
+      },
+      {
+        "pair": 14,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          8.77238699999998,
+          12.388429999999971,
+          8.440386999999646,
+          8.506320999999843,
+          8.391796000000795,
+          9.15194000000065
+        ]
+      },
+      {
+        "pair": 14,
+        "order": 3,
+        "policy": "baseline",
+        "timesMs": [
+          8.343071999999665,
+          8.370003999999426,
+          8.424988000000667,
+          8.385894000000008,
+          8.421380000000681,
+          8.579953999999816
+        ]
+      },
+      {
+        "pair": 14,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.372118000000228,
+          8.599771000000146,
+          8.439695000000029,
+          8.433395000000019,
+          11.893137999999453,
+          8.471105999999963
+        ]
+      },
+      {
+        "pair": 15,
+        "order": 1,
+        "policy": "summary",
+        "timesMs": [
+          8.530598999999711,
+          8.159343999999692,
+          8.805771999999706,
+          8.424357000000782,
+          8.439526000000114,
+          8.771257000000332
+        ]
+      },
+      {
+        "pair": 15,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          8.227922000000035,
+          8.189040000000205,
+          8.27094600000055,
+          8.349205000000438,
+          8.155015000000276,
+          8.214759000000413
+        ]
+      },
+      {
+        "pair": 15,
+        "order": 3,
+        "policy": "baseline",
+        "timesMs": [
+          8.346739999999954,
+          8.213536000000204,
+          8.530158999999912,
+          8.603758000000198,
+          8.203717000000324,
+          8.967028000000028
+        ]
+      },
+      {
+        "pair": 15,
+        "order": 4,
+        "policy": "filtered",
+        "timesMs": [
+          0.7711550000003626,
+          0.9345559999992474,
+          0.7518879999997807,
+          0.7206200000000536,
+          0.7276519999995799,
+          0.7371710000006715
+        ]
+      },
+      {
+        "pair": 16,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.7811339999998381,
+          0.7442339999997785,
+          0.761145999999826,
+          0.7297469999994064,
+          0.73991500000011,
+          4.443813999999293
+        ]
+      },
+      {
+        "pair": 16,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          8.545959000000039,
+          8.5698739999998,
+          8.730687999999645,
+          8.777579000000514,
+          8.359714999999596,
+          8.591906000000563
+        ]
+      },
+      {
+        "pair": 16,
+        "order": 3,
+        "policy": "baseline",
+        "timesMs": [
+          8.371885999999904,
+          8.393108000000211,
+          8.334477000000334,
+          8.307214999999815,
+          9.273329999999987,
+          8.327143000000433
+        ]
+      },
+      {
+        "pair": 16,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.194490999999289,
+          8.736769999999524,
+          8.613115999999536,
+          13.686085999999705,
+          8.36308999999983,
+          8.696133999999802
+        ]
+      },
+      {
+        "pair": 17,
+        "order": 1,
+        "policy": "baseline",
+        "timesMs": [
+          8.39088399999946,
+          8.61212499999965,
+          9.12745300000006,
+          8.938192999999956,
+          8.690554000000702,
+          8.369050000000243
+        ]
+      },
+      {
+        "pair": 17,
+        "order": 2,
+        "policy": "filtered",
+        "timesMs": [
+          0.9517979999991439,
+          0.8394549999993615,
+          0.7438640000000305,
+          0.7340850000000501,
+          0.7511370000001989,
+          0.8935980000005657
+        ]
+      },
+      {
+        "pair": 17,
+        "order": 3,
+        "policy": "pageIds",
+        "timesMs": [
+          8.285173000000214,
+          10.6561870000005,
+          8.376166000000012,
+          8.646949999999379,
+          8.765589999999975,
+          8.32374499999969
+        ]
+      },
+      {
+        "pair": 17,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.57209899999998,
+          8.849725999999464,
+          8.564010999999482,
+          9.60612300000048,
+          8.791255000000092,
+          8.450455999999576
+        ]
+      },
+      {
+        "pair": 18,
+        "order": 1,
+        "policy": "filtered",
+        "timesMs": [
+          0.815244000000348,
+          0.7446550000004208,
+          0.7563869999994495,
+          0.7416690000000017,
+          3.5414789999995264,
+          0.8041929999999411
+        ]
+      },
+      {
+        "pair": 18,
+        "order": 2,
+        "policy": "baseline",
+        "timesMs": [
+          8.276896999999735,
+          9.359972000000198,
+          8.507695999999669,
+          8.538564999999835,
+          8.890423999999257,
+          8.579901999999493
+        ]
+      },
+      {
+        "pair": 18,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          8.398989000000256,
+          8.510401000000456,
+          9.66439199999968,
+          8.680284000000029,
+          8.522393000000193,
+          8.810160999999425
+        ]
+      },
+      {
+        "pair": 18,
+        "order": 4,
+        "policy": "pageIds",
+        "timesMs": [
+          9.488619000000654,
+          9.152149999999892,
+          8.611042000000452,
+          9.217792999999801,
+          8.817323999999644,
+          8.276727000000392
+        ]
+      },
+      {
+        "pair": 19,
+        "order": 1,
+        "policy": "pageIds",
+        "timesMs": [
+          8.865344000000732,
+          8.820040000000517,
+          8.653483000000051,
+          9.157780999999886,
+          8.571375000000444,
+          8.808067000000847
+        ]
+      },
+      {
+        "pair": 19,
+        "order": 2,
+        "policy": "filtered",
+        "timesMs": [
+          0.9170329999997193,
+          0.8178440000001501,
+          0.7704340000000229,
+          0.7147079999995185,
+          0.7742510000007314,
+          5.037559999999758
+        ]
+      },
+      {
+        "pair": 19,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          8.671196999999665,
+          9.090833999999631,
+          8.96309199999996,
+          8.799566000000596,
+          8.4857149999998,
+          9.388138999999683
+        ]
+      },
+      {
+        "pair": 19,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          8.704738000000361,
+          8.337601999999606,
+          8.80122399999982,
+          8.928845000000365,
+          9.171276999999463,
+          9.559213999999884
+        ]
+      },
+      {
+        "pair": 20,
+        "order": 1,
+        "policy": "summary",
+        "timesMs": [
+          8.345988999999463,
+          8.678009000000202,
+          10.659394000000248,
+          9.607465000000047,
+          9.714857999999367,
+          9.030609000000368
+        ]
+      },
+      {
+        "pair": 20,
+        "order": 2,
+        "policy": "baseline",
+        "timesMs": [
+          8.712725000000319,
+          8.323395000000346,
+          8.333103999999366,
+          9.982879000000139,
+          8.897095999999692,
+          9.016731000000618
+        ]
+      },
+      {
+        "pair": 20,
+        "order": 3,
+        "policy": "pageIds",
+        "timesMs": [
+          8.190123000000312,
+          8.33445699999993,
+          9.529757999999674,
+          10.453193000000283,
+          8.861088000000564,
+          8.867329000000609
+        ]
+      },
+      {
+        "pair": 20,
+        "order": 4,
+        "policy": "filtered",
+        "timesMs": [
+          0.909537999999884,
+          0.7666360000002896,
+          0.7435230000000956,
+          1.1518590000005133,
+          0.7290149999998903,
+          0.756757999999536
+        ]
+      },
+      {
+        "pair": 21,
+        "order": 1,
+        "policy": "pageIds",
+        "timesMs": [
+          8.832844000000478,
+          8.519999000000098,
+          8.380592999999863,
+          9.056849000000511,
+          8.719548000000032,
+          8.535326999999597
+        ]
+      },
+      {
+        "pair": 21,
+        "order": 2,
+        "policy": "filtered",
+        "timesMs": [
+          0.725629000000481,
+          0.7361590000000433,
+          0.7467490000008183,
+          4.026221000000078,
+          0.8395360000004075,
+          0.7260290000003806
+        ]
+      },
+      {
+        "pair": 21,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          9.018677000000025,
+          8.820357999999942,
+          8.299460000000181,
+          8.243785000000571,
+          8.483479999999872,
+          8.502073999999993
+        ]
+      },
+      {
+        "pair": 21,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          8.4717270000001,
+          8.339305999999851,
+          8.45055499999944,
+          8.494321000000127,
+          8.36566700000003,
+          8.20049299999937
+        ]
+      },
+      {
+        "pair": 22,
+        "order": 1,
+        "policy": "baseline",
+        "timesMs": [
+          8.604076999999961,
+          10.68063600000005,
+          8.322503999999753,
+          8.172898000000714,
+          8.199689999999464,
+          8.190544000000045
+        ]
+      },
+      {
+        "pair": 22,
+        "order": 2,
+        "policy": "pageIds",
+        "timesMs": [
+          8.180935000000318,
+          8.491723999999522,
+          8.231401000000005,
+          8.325740000000224,
+          8.4401170000001,
+          8.882668000000194
+        ]
+      },
+      {
+        "pair": 22,
+        "order": 3,
+        "policy": "filtered",
+        "timesMs": [
+          0.7437539999991714,
+          0.8591719999994893,
+          0.7260800000003655,
+          0.8309290000006513,
+          3.6109809999998106,
+          0.7530310000001919
+        ]
+      },
+      {
+        "pair": 22,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.521832000000359,
+          8.76076600000033,
+          8.407635999999911,
+          8.240458000000217,
+          8.646637999999257,
+          8.708767999999509
+        ]
+      },
+      {
+        "pair": 23,
+        "order": 1,
+        "policy": "pageIds",
+        "timesMs": [
+          8.500111999999717,
+          8.184852000000319,
+          8.320550000000367,
+          8.603447999999844,
+          8.52944800000023,
+          8.208966999999575
+        ]
+      },
+      {
+        "pair": 23,
+        "order": 2,
+        "policy": "filtered",
+        "timesMs": [
+          0.8588470000004236,
+          0.7532510000000912,
+          0.7882680000002438,
+          0.7652639999996609,
+          0.7648529999996754,
+          0.7601539999996021
+        ]
+      },
+      {
+        "pair": 23,
+        "order": 3,
+        "policy": "summary",
+        "timesMs": [
+          9.264774999999645,
+          8.287967999999637,
+          8.169944000000214,
+          8.775174000000334,
+          8.792645999999877,
+          8.446058000000448
+        ]
+      },
+      {
+        "pair": 23,
+        "order": 4,
+        "policy": "baseline",
+        "timesMs": [
+          8.324036999999407,
+          8.734126999999717,
+          8.737411000000066,
+          8.973111000000245,
+          9.249214999999822,
+          11.251538999999866
+        ]
+      },
+      {
+        "pair": 24,
+        "order": 1,
+        "policy": "baseline",
+        "timesMs": [
+          8.253731999999218,
+          8.346403999999893,
+          8.430569000000105,
+          8.578668999999536,
+          8.175875000000815,
+          8.318255999999565
+        ]
+      },
+      {
+        "pair": 24,
+        "order": 2,
+        "policy": "summary",
+        "timesMs": [
+          8.435067999999774,
+          8.570373999999902,
+          8.874872999999752,
+          8.305341999999655,
+          8.303686000000198,
+          8.53566899999987
+        ]
+      },
+      {
+        "pair": 24,
+        "order": 3,
+        "policy": "filtered",
+        "timesMs": [
+          0.7088659999999436,
+          0.7160100000000966,
+          4.2677990000001955,
+          0.7438030000002982,
+          0.7591319999992265,
+          0.7547640000002502
+        ]
+      },
+      {
+        "pair": 24,
+        "order": 4,
+        "policy": "pageIds",
+        "timesMs": [
+          8.65432299999975,
+          8.427252999999837,
+          8.323927000000367,
+          8.232262999999875,
+          8.229505999999674,
+          8.916693000000123
+        ]
+      },
+      {
+        "pair": 25,
+        "order": 1,
+        "policy": "pageIds",
+        "timesMs": [
+          8.659373999999843,
+          8.286383999999998,
+          8.560902999999598,
+          8.912255000000187,
+          8.49179600000025,
+          8.675553000000036
+        ]
+      },
+      {
+        "pair": 25,
+        "order": 2,
+        "policy": "filtered",
+        "timesMs": [
+          3.1538730000002033,
+          0.7293760000002294,
+          0.7794810000004873,
+          0.8174430000008215,
+          0.7568580000006477,
+          0.7665560000004916
+        ]
+      },
+      {
+        "pair": 25,
+        "order": 3,
+        "policy": "baseline",
+        "timesMs": [
+          8.537422000000333,
+          8.58987100000013,
+          8.34711100000004,
+          8.511983999999757,
+          8.36776800000007,
+          8.490293000000747
+        ]
+      },
+      {
+        "pair": 25,
+        "order": 4,
+        "policy": "summary",
+        "timesMs": [
+          8.513186999999562,
+          8.243493999999373,
+          8.428302999999687,
+          10.508067000000665,
+          8.599550999999337,
+          8.18025200000011
+        ]
+      }
+    ],
+    "graph": "A"
+  },
+  "calibrationChoice": {
+    "policy": "filtered",
+    "recommendationMs": 7185.9542440000005
+  },
+  "policyOrder": [
+    "baseline",
+    "filtered",
+    "pageIds",
+    "summary"
+  ],
+  "calibrationRule": "Выбрать минимальную медиану среди политик с различимой экономией относительно базы. При равной медиане — первая по порядку политик; без подтверждённой экономии — база.",
+  "tieRule": "При равенстве оценок сохраняется порядок политик. Оценка модели должна превысить практический порог."
+}

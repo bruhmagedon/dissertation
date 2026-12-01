@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
 import { defaultSalesTimingTransition, salesTimingParameters, salesTimingTotal } from "../sales-timing.ts";
 import type { SalesTimingReport } from "../sales-timing.ts";
 import type { SalesTimingMessage } from "./sales-timing.worker.ts";
 import { downloadJson } from "./recording-files.ts";
+import { useProgressDelay } from "./use-progress-delay.ts";
 
 const integer = new Intl.NumberFormat("ru-RU");
 const timeDigits = { minimumFractionDigits: 3, maximumFractionDigits: 6 };
@@ -19,6 +21,7 @@ type TimingState =
 
 export function SalesTiming() {
   const workerRef = useRef<Worker | null>(null);
+  const showAfterProgress = useProgressDelay();
   const [fromDraft, setFromDraft] = useState(String(defaultSalesTimingTransition.from));
   const [toDraft, setToDraft] = useState(String(defaultSalesTimingTransition.to));
   const [state, setState] = useState<TimingState>({ type: "idle" });
@@ -30,36 +33,44 @@ export function SalesTiming() {
     Number.isFinite(from) && Number.isFinite(to);
 
   function startTiming() {
-    if (!validThresholds || workerRef.current) return;
+    if (!validThresholds || state.type === "running" || workerRef.current) return;
     const transition = { from, to };
     setState({ type: "running", done: 0, label: "Подготовка" });
     try {
       const worker = new Worker(new URL("./sales-timing.worker.ts", import.meta.url), { type: "module" });
+      const startedAt = performance.now();
       workerRef.current = worker;
-      function finish(next: TimingState) {
+      function stopWorker() {
         worker.terminate();
         workerRef.current = null;
-        setState(next);
       }
       worker.onmessage = ({ data }: MessageEvent<SalesTimingMessage>) => {
         if (data.type === "progress") {
           setState({ type: "running", done: data.done, label: data.phase + " · " + integer.format(data.size) + " продаж" });
-        } else if (data.type === "error") {
-          finish(data);
-        } else {
-          finish({ type: "result", report: {
-            ...data.result,
-            protocol: "sales-2",
-            unit: "ms/operation",
-            created: new Date().toISOString(),
-            browser: navigator.userAgent,
-            build: import.meta.env.MODE + " · " + import.meta.env.VITE_SALES_TIMING_BUILD,
-            signalsVersion: import.meta.env.VITE_SALES_SIGNALS_VERSION,
-            parameters: { ...salesTimingParameters, ...transition },
-          } });
+          return;
         }
+        stopWorker();
+        if (data.type === "error") {
+          setState(data);
+          return;
+        }
+        const report: SalesTimingReport = {
+          ...data.result,
+          protocol: "sales-2",
+          unit: "ms/operation",
+          created: new Date().toISOString(),
+          browser: navigator.userAgent,
+          build: import.meta.env.MODE + " · " + import.meta.env.VITE_SALES_TIMING_BUILD,
+          signalsVersion: import.meta.env.VITE_SALES_SIGNALS_VERSION,
+          parameters: { ...salesTimingParameters, ...transition },
+        };
+        showAfterProgress(startedAt, () => setState({ type: "result", report }),
+          () => setState({ type: "running", done: salesTimingTotal, label: "Результат готов" }));
       };
-      worker.onerror = () => finish({ type: "error", message: "Не удалось выполнить замер в браузерном воркере." });
+      worker.onerror = () => {
+        stopWorker();
+        setState({ type: "error", message: "Не удалось выполнить замер в браузерном воркере." });
+      };
       worker.postMessage(transition);
     } catch (error) {
       workerRef.current?.terminate();
@@ -90,7 +101,7 @@ export function SalesTiming() {
       </form>
       {state.type === "running" && (
         <div className="lab-progress" role="status">
-          <progress aria-label="Ход замера времени" value={state.done} max={salesTimingTotal} />
+          <Progress aria-label="Ход замера времени" value={state.done} max={salesTimingTotal} />
           <span>{state.label} · {state.done} из {salesTimingTotal} пар с учётом прогрева</span>
         </div>
       )}

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectItem } from "@/components/ui/select";
 import { transferPair } from "../employees/conditions.ts";
 import type { Condition } from "../employees/conditions.ts";
@@ -16,6 +17,7 @@ export function TransferConditions({ data, engine, graph, onInspect }: {
   const [kind, setKind] = useState<Condition>("summary");
   const [filter, setFilter] = useState<Department | "">("");
   const [summary, setSummary] = useState(true);
+  const summaryId = useId();
   const [result, setResult] = useState<{
     engine: Engine;
     graph: GraphVariant;
@@ -49,7 +51,10 @@ export function TransferConditions({ data, engine, graph, onInspect }: {
       {kind === "summary" ? <label>Фиксированный фильтр<Select aria-label="Фиксированный фильтр" value={filter || "all"}
         onValueChange={(value) => setFilter(value === "all" ? "" : value as Department)}>
         <SelectItem value="all">Все отделы</SelectItem>{departments.map((item) => <SelectItem key={item} value={String(item)}>{item}</SelectItem>)}
-      </Select></label> : <label className="lab-checkbox"><input type="checkbox" checked={summary} onChange={(event) => setSummary(event.target.checked)} /> Сводка открыта в обеих записях</label>}
+      </Select></label> : <div className="lab-checkbox">
+        <Checkbox id={summaryId} checked={summary} onCheckedChange={(checked) => setSummary(checked === true)} />
+        <label htmlFor={summaryId}>Сводка открыта в обеих записях</label>
+      </div>}
       <Button variant="outline" onClick={run}>Сопоставить условия</Button>
     </div>
     {error && <p role="alert" className="lab-error">{error}</p>}

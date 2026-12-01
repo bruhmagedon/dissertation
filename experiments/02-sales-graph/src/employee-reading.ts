@@ -1,6 +1,6 @@
 import { MarkerType } from "@xyflow/react";
-import type { Event, Frame, Node, NodeId } from "../employees/engine.ts";
-import { graphValue, plainLabels, screenOutputs } from "./employee-explanation.ts";
+import type { DependencyGraph, Event, Frame, Node, NodeId } from "../employees/engine.ts";
+import { comparisonStatus, graphValue, plainLabels, savedNodeValues, screenOutputs } from "./employee-explanation.ts";
 import type { ReadingCardEdge, ReadingCardNode } from "./Graph.tsx";
 
 interface Reading {
@@ -16,11 +16,8 @@ interface Reading {
   comparison?: Extract<Event, { kind: "compare" }>;
 }
 
-export function employeeReadingGraph(frame: Frame, history: readonly Frame[], step: number | null, indent: number) {
-  const values = new Map<NodeId, unknown>();
-  for (const item of history) {
-    for (const event of item.events) if (event.kind === "execute") values.set(event.node, event.value);
-  }
+export function employeeReadingGraph(graph: DependencyGraph, frame: Frame, history: readonly Frame[], step: number | null) {
+  const values = savedNodeValues(history);
   const cards: Reading[] = [];
   const byRequest = new Map<number, Reading>();
   const byEvent: Reading[] = [];
@@ -29,7 +26,7 @@ export function employeeReadingGraph(frame: Frame, history: readonly Frame[], st
   let screenRequest: { node: NodeId; index: number } | undefined;
 
   function addCard(node: NodeId, start: number, kind: Reading["kind"], parent?: Reading): Reading {
-    const card = { id: String(cards.length + 1), node, kind, parent, start, end: start, value: values.get(node) };
+    const card = { id: String(cards.length + 1), node, kind, parent, start, end: start, value: values.get(node as Node) };
     cards.push(card);
     return card;
   }
@@ -69,7 +66,8 @@ export function employeeReadingGraph(frame: Frame, history: readonly Frame[], st
     if (event.kind === "execute") {
       const card = owner(event.node, event.within, index);
       card.executed = true;
-      card.value = event.value;
+      const output = !card.parent && card.kind === "request" && screenOutputs.find((item) => item === event.node);
+      card.value = output ? frame.result[output] : event.value;
       card.end = index;
       values.set(event.node, event.value);
       lastExecution.set(event.node, card);
@@ -95,7 +93,7 @@ export function employeeReadingGraph(frame: Frame, history: readonly Frame[], st
     const level = card.parent ? (depths.get(card.parent) ?? 0) + 1 : 0;
     depths.set(card, level);
     const complete = card.end <= completedAt;
-    const ready = complete && !card.executed && card.value !== undefined;
+    const ready = complete && card.kind === "request" && !card.executed && Object.hasOwn(graph, card.node);
     const hidden = card.start > completedAt;
     if (card.parent) edges.push({
       id: "to-" + card.id, type: "tree-edge", source: card.parent.id, target: card.id, hidden,
@@ -103,18 +101,18 @@ export function employeeReadingGraph(frame: Frame, history: readonly Frame[], st
       data: { ready, active: active === card, validation: card.kind === "validation", showLabels: false },
     });
     return {
-      id: card.id, type: "tree", position: { x: level * indent, y: index * 120 }, hidden,
+      id: card.id, type: "tree", position: { x: level * 22, y: index * 140 }, hidden,
       data: {
         node: card.node, title: plainLabels[card.node], order: index + 1, requestId: card.requestId,
         kind: card.kind, active: active === card,
         value: complete ? graphValue(card.node, card.value, frame) : undefined,
         status: !complete ? "В процессе"
-          : card.comparison?.equal ? "Вернули прежнее"
-          : card.executed ? (card.kind === "validation" ? "Проверка зависимости · вычислилось" : "Вычислилось")
-          : ready ? "Готовое значение" : "Прочитали",
+          : card.comparison?.equal ? comparisonStatus(card.comparison.node)
+          : card.executed ? (card.kind === "validation" ? "Проверка зависимости · выполнился" : "Выполнился")
+          : ready ? "Взяли готовое" : "Прочитали вход",
         executions: complete && (card.executed || ready) ? Number(!!card.executed) : undefined,
       },
     };
   });
-  return { nodes, edges, followCard: active?.id ?? nodes[0]?.id };
+  return { nodes, edges };
 }

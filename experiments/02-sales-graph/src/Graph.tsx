@@ -118,6 +118,7 @@ export type EmployeeDataNode = Node<{
   calculated?: boolean;
   selected?: boolean;
   onSelect?: () => void;
+  detailsId?: string;
 }, "employee-data">;
 
 function EmployeeDataCard({ data }: NodeProps<EmployeeDataNode>) {
@@ -133,7 +134,8 @@ function EmployeeDataCard({ data }: NodeProps<EmployeeDataNode>) {
   return <>
     <Handle type="target" position={data.horizontal ? Position.Left : Position.Top} />
     {data.onSelect
-      ? <button type="button" className={className + " nodrag nopan"} aria-pressed={data.selected} onClick={data.onSelect}>
+      ? <button type="button" className={className + " nodrag nopan"} aria-pressed={data.selected}
+          aria-controls={data.detailsId} onClick={data.onSelect}>
           {content}
         </button>
       : <div className={className}>{content}</div>}
@@ -278,6 +280,7 @@ export function FlowCanvas({
   followCard,
   viewport,
   theme,
+  fitOnResize = true,
 }: {
   theme: "light" | "dark";
   viewport: MutableRefObject<Viewport | null>;
@@ -286,6 +289,7 @@ export function FlowCanvas({
   reading?: boolean;
   controls?: React.ReactNode;
   followCard?: string;
+  fitOnResize?: boolean;
 }) {
   return (
     <div
@@ -314,7 +318,8 @@ export function FlowCanvas({
           "controls.fitView.ariaLabel": "Вместить граф",
         }}
       >
-        {followCard ? <FollowReadingCard id={followCard} /> : <FitOnResize padding={reading ? 0.12 : 0.18} />}
+        {followCard ? <FollowReadingCard id={followCard} />
+          : fitOnResize && <FitOnResize padding={reading ? 0.12 : 0.18} />}
         <Background variant={BackgroundVariant.Dots} color="color-mix(in oklch, var(--muted-foreground) 45%, var(--muted))" gap={22} size={1.5} />
         <Controls showInteractive={false}>
           <CenterGraphButton />

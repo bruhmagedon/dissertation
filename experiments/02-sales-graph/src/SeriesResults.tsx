@@ -1,3 +1,4 @@
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { policyLabels, policies, engineLabels, graphLabels } from "../employees/engine.ts";
 import type { Policy } from "../employees/engine.ts";
@@ -51,18 +52,22 @@ export function SeriesResults({ report, onInspect }: { report: Series; onInspect
       </table>
     </div>
     <p data-explanation className="lab-footnote">Выполнения и проверки получены в диагностическом воспроизведении. Времена получены в отдельной серии на той же записи. Единица — мс на {steps} действий. Положительная разница означает экономию. Практический порог {ms(report.parameters.threshold)} мс.</p>
-    <details className="lab-details">
-      <summary>Паспорт и сырые времена</summary>
-      <p>{report.environment.details} · {report.environment.build} · {report.created}</p>
-      <p>Перебор занял {ms(report.wallMs)} мс вместе с эталоном, прогревом и подготовкой графов.</p>
-      <p>Парных повторов по плану {report.parameters.repeats}, прогревов {report.parameters.warmup}, записей на политику и повтор {report.parameters.blocks}. Seed порядка {report.parameters.seed}. Интервал медианы по 2 000 бутстрэп-выборкам пар, начиная с 12 пар, seed {report.parameters.seed ^ 0x6b21}.</p>
-      <div className="lab-table-scroll"><table className="lab-table">
-        <thead><tr><th>Повтор</th><th>Порядок</th><th>Политика</th><th>Времена записей, мс</th></tr></thead>
-        <tbody>{report.trials.map((row) => <tr key={row.pair + row.policy}>
-          <td>{row.pair}</td><td>{row.order}</td><td>{policyLabels[row.policy]}</td><td>{row.timesMs.map(ms).join(" · ")}</td>
-        </tr>)}</tbody>
-      </table></div>
-    </details>
+    <Accordion type="single" collapsible className="lab-details">
+      <AccordionItem value="passport">
+        <AccordionTrigger>Паспорт и сырые времена</AccordionTrigger>
+        <AccordionContent className="lab-detail-body">
+          <p>{report.environment.details} · {report.environment.build} · {report.created}</p>
+          <p>Перебор занял {ms(report.wallMs)} мс вместе с эталоном, прогревом и подготовкой графов.</p>
+          <p>Парных повторов по плану {report.parameters.repeats}, прогревов {report.parameters.warmup}, записей на политику и повтор {report.parameters.blocks}. Seed порядка {report.parameters.seed}. Интервал медианы по 2 000 бутстрэп-выборкам пар, начиная с 12 пар, seed {report.parameters.seed ^ 0x6b21}.</p>
+          <div className="lab-table-scroll"><table className="lab-table">
+            <thead><tr><th>Повтор</th><th>Порядок</th><th>Политика</th><th>Времена записей, мс</th></tr></thead>
+            <tbody>{report.trials.map((row) => <tr key={row.pair + row.policy}>
+              <td>{row.pair}</td><td>{row.order}</td><td>{policyLabels[row.policy]}</td><td>{row.timesMs.map(ms).join(" · ")}</td>
+            </tr>)}</tbody>
+          </table></div>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
     <Button variant="outline" onClick={() => downloadJson("employee-series.json", report)}>Скачать серию JSON</Button>
   </section>;
 }

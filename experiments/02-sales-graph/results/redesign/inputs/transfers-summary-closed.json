@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "name": "Переводы · Все отделы · сводка закрыта",
+  "profile": "custom",
+  "data": {
+    "kind": "generated",
+    "size": 1000,
+    "seed": 42
+  },
+  "initial": {
+    "query": "",
+    "department": "",
+    "sort": "name",
+    "page": 0,
+    "pageSize": 100,
+    "summary": false
+  },
+  "steps": [
+    {
+      "action": {
+        "type": "department",
+        "id": 45,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "department",
+        "id": 377,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "department",
+        "id": 442,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "department",
+        "id": 536,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "department",
+        "id": 655,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "department",
+        "id": 170,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "department",
+        "id": 234,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    },
+    {
+      "action": {
+        "type": "department",
+        "id": 370,
+        "department": "Поддержка"
+      },
+      "outputs": [
+        "rows",
+        "pagination"
+      ]
+    }
+  ]
+}
